@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1734">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Asistente de la Iglesia Jesucristo es el Camino</title>
+<meta name="claude:search" content="Asistente de chat de una iglesia hispana: la persona pregunta y recibe respuestas sobre eventos de la semana o de un mes, horarios de culto, dirección, petición de oración enviada por WhatsApp, ofrendas desde Reino Unido o el exterior con datos para copiar, redes sociales, pastor y junta directiva. Botones de respuesta rápida, estilo app de mensajería azul marino y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1734;--panel:#101f44;--line:#26386a;--ink:#f7f1e3;--mute:#b4bfdc;--gold:#e9bd62;--glow:#ffdc93;--wa:#25d366;--me:#e9bd62}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(110% 70% at 25% 0%,#1d3370 0%,var(--bg) 62%);background-attachment:fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;border-inline:1px solid var(--line);background:rgba(11,23,52,.6)}
+header{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);background:rgba(11,23,52,.95)}
+.av0{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--gold);background:#0b1734}
+.av0 img{width:100%;height:100%;display:block;object-fit:cover}
+.on{display:flex!important;align-items:center;gap:6px}
+.on i{width:8px;height:8px;border-radius:50%;background:var(--wa);display:inline-block}
+header b{display:block;font-family:Inter,sans-serif;font-weight:700;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header span{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header>div{min-width:0}
+.hb{flex:none;display:inline-flex;align-items:center;gap:6px;min-width:44px;height:44px;justify-content:center;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:0 10px;font-weight:700;font-size:13px}
+.hb[hidden]{display:none}
+.hb span{color:var(--ink)!important;font-size:13px!important}
+.chip.nav{border-color:var(--line);background:rgba(255,255,255,.06)}
+.menu{display:flex;flex-direction:column;margin:8px -12px -2px;border-top:1px solid var(--line)}
+.menu button{display:flex;align-items:center;gap:12px;min-height:60px;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:15px;padding:8px 12px}
+.menu button span{flex:1;display:flex;flex-direction:column;font-weight:700}
+.menu button span small{font-weight:400}
+.menu button::after{content:"›";font-size:24px;color:var(--gold);line-height:1}
+.menu button:last-child{border-bottom:0}
+.menu button:hover{background:rgba(233,189,98,.08)}
+.menu i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(233,189,98,.15);flex:none;font-size:18px}
+.step{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px}
+#log{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth;background-color:#0a1530;background-image:radial-gradient(rgba(233,189,98,.07) 1.2px,transparent 1.2px),radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:26px 26px,13px 13px;background-position:0 0,6px 6px}
+.card0{align-self:center;text-align:center;max-width:320px;background:rgba(16,31,68,.92);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;margin:4px 0 6px}
+.card0 img{width:130px;height:130px;border-radius:50%;border:3px solid var(--gold);display:block;margin:0 auto 10px}
+.card0 b{display:block;font-size:17px}
+.card0 span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.card0 em{display:inline-block;margin-top:10px;font-style:normal;font-size:12px;color:#0b1734;background:var(--gold);border-radius:8px;padding:3px 10px;font-weight:700}
+.tm{display:block;text-align:right;font-size:11px;opacity:.6;margin-top:4px;font-weight:400}
+.msg{max-width:86%;padding:9px 12px 6px;border-radius:14px;animation:in .3s ease;line-height:1.45;position:relative}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.bot{align-self:flex-start;background:#16285a;border-top-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.bot::before{content:"";position:absolute;left:-7px;top:0;border:8px solid transparent;border-top-color:#16285a;border-right-color:#16285a;border-width:0 8px 10px 0}
+.me{align-self:flex-end;background:var(--me);color:#0b1734;font-weight:600;border-top-right-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.me::before{content:"";position:absolute;right:-7px;top:0;border-style:solid;border-color:transparent;border-left-color:var(--me);border-top-color:var(--me);border-width:0 0 10px 8px}
+.bot p{margin:0 0 8px}.bot p:last-child{margin:0}
+.bot b{color:var(--glow)}
+.bot small{color:var(--mute);font-size:13px}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25;transform:translateY(-3px)}}
+.ev{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.day{font-weight:700;color:var(--gold);font-size:14px;margin-top:4px}
+.it{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:rgba(255,255,255,.03)}
+.it .h{flex:none;min-width:64px;font-weight:700;font-size:14px;color:var(--glow)}
+.it div{font-size:15px}
+.it div small{display:block}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:#0b1734;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:12px;padding:0 14px;font-weight:700;font-size:15px;text-decoration:none;border:0;color:#0b1734;background:linear-gradient(90deg,var(--gold),var(--glow))}
+.btn.wa{background:var(--wa);color:#05290f}
+.btn.gh{background:none;border:1px solid var(--line);color:var(--ink)}
+.fld{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px;background:rgba(255,255,255,.03)}
+.fld small{display:block;color:var(--gold);font-size:12px;font-weight:700}
+.fld b{color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cp{flex:none;min-height:38px;min-width:80px;border-radius:10px;border:1px solid var(--gold);background:none;color:var(--ink);font-weight:600;font-size:14px}
+.cp.done{background:var(--gold);color:#0b1734}
+.org{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:8px}
+.pc{display:flex;gap:10px;align-items:center;border:1px solid var(--gold);border-radius:14px;padding:10px 12px;background:rgba(233,189,98,.12);width:100%}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 16px Fraunces,serif;background:#16285a;border:2px solid var(--gold);color:var(--gold)}
+.pc .av{background:linear-gradient(135deg,var(--gold),#b8862f);color:#0b1734}
+.stem{width:2px;height:16px;background:var(--gold)}
+.mem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.mc{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px}
+.mc span{font-size:14px;font-weight:600}
+.mc small{display:block;font-weight:400}
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.soc a{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:12px;border:1px solid var(--line);padding:0 10px;color:var(--ink);text-decoration:none;font-weight:600;background:rgba(255,255,255,.03)}
+.soc svg{width:24px;height:24px;flex:none}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--gold);background:rgba(233,189,98,.08);color:var(--ink);padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}
+form{display:flex;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(11,23,52,.95)}
+#q{flex:1;font-size:16px;color:var(--ink);background:#0f1d42;border:1px solid var(--line);border-radius:24px;padding:12px 16px}
+#send{width:50px;height:50px;border-radius:50%;border:0;background:var(--gold);display:grid;place-items:center;flex:none}
+.demo{color:var(--mute);font-size:12px;text-align:center;padding:2px 0 0}
+</style>
+<div class="app">
+<header>
+<button class="hb" id="back" aria-label="Atrás" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="av0"><img src="icons/avatar.png?v=2" alt="" width="44" height="44"></div>
+<div style="flex:1"><b>Asistente Iglesia</b><span class="on"><i></i>en línea</span></div>
+<button class="hb" id="home" aria-label="Menú principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Menú</span></button>
+</header>
+<div id="log" aria-live="polite"></div>
+<div id="chips" aria-label="Preguntas rápidas"></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta"><button id="send" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b1734"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+</div>
+
+<script>
+{
+/* =========================================================
+   DATOS DE LA IGLESIA — los mismos de la plataforma
+   ========================================================= */
+const IGLESIA={
+ nombre:'Iglesia Latina Jesucristo es el Camino',
+ whatsapp:'447586487028',
+ direccion:'221 High St, Gateshead NE8 1AS',
+ mapa:'https://www.google.com/maps/search/?api=1&query=221+High+St+Gateshead+NE8+1AS',
+ redes:{facebook:'https://www.facebook.com/share/1DkNerarsm/',youtube:'https://youtube.com/@churchjesuschrististheway',instagram:'https://www.instagram.com/churchjesuschrististheway'},
+ mision:'Enseñar el Evangelio y llevar las buenas nuevas de salvación a todo el mundo, mostrando que en Jesucristo toda persona puede encontrar el perdón de sus pecados.',
+ vision:'Ver la visión de Jesús hecha realidad: buscar y salvar lo que se había perdido, ganando más almas para el Reino de Dios.',
+ // cultos fijos: dia 0=domingo … 5=viernes, 6=sábado
+ cultos:[
+  {dia:5,ini:'19:00',fin:'21:00',nombre:'Oración'},
+  {dia:6,ini:'18:00',fin:'20:00',nombre:'Alabanza y Predicación'},
+  {dia:0,ini:'10:00',fin:'12:00',nombre:'Alabanza y Predicación'},
+  {dia:0,ini:'11:00',fin:'12:00',nombre:'Escuela Bíblica para niños (3 a 8 años)'}
+ ],
+ pastor:{nombre:'Gregorio Rosales',cargo:'Pastor principal y fundador'},
+ junta:{titulo:'Junta directiva (Trustees)',miembros:['Diana García','Noé Catota','Kevin Castro','Luis Enrique']},
+ banco:{
+  uk:[['Nombre','Jesucristo es el Camino'],['Sort code','30-54-66'],['Número de cuenta','46979460']],
+  exterior:[['Nombre','Jesucristo es el Camino'],['IBAN','GB35LOYD30546646979460'],['BIC / SWIFT','LOYDGB21F95']]
+ },
+ /* GOOGLE CALENDAR: mismo ID y clave de la plataforma. Vacíos = eventos de ejemplo. */
+ calendario:{id:'iglesialatina360@gmail.com',clave:'AIzaSyD2XikVmByu-D-XDmxoRFntjeYYTLuPnAE'},
+ ejemplo:[
+  {fecha:'2026-12-20',hora:'10:00',titulo:'Cantata de Navidad',texto:'Alabanza, drama de los niños y convivio.'},
+  {fecha:'2026-12-24',hora:'19:00',titulo:'Culto de Nochebuena',texto:'Celebramos juntos el nacimiento de Jesús.'},
+  {fecha:'2026-12-31',hora:'21:00',titulo:'Vigilia de fin de año',texto:'Damos gracias por el año y oramos por el que viene.'},
+  {fecha:'2027-01-09',hora:'Todo el día',titulo:'Ayuno congregacional',texto:'Inicio del año en oración y ayuno.'},
+  {fecha:'2027-01-24',hora:'10:00',titulo:'Culto de bautismos',texto:'Celebramos a quienes se bautizan.'},
+  {fecha:'2027-02-13',hora:'18:00',titulo:'Convivio de amor y amistad',texto:'Noche para las familias de la iglesia.'},
+  {fecha:'2027-02-27',hora:'10:00',titulo:'Retiro de jóvenes',texto:'Un día de alabanza, Palabra y comunión.'}
+ ]
+};
+/* ========================================================= */
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,;:]/g,' ').replace(/\s+/g,' ').trim();
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const hoy=()=>day0(new Date());
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const parseF=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtDia=d=>{const s=d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
+const h12=s=>{if(!/^\d/.test(s))return s;let [h,m]=s.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+const waLink=t=>`https://wa.me/${IGLESIA.whatsapp}?text=${encodeURIComponent(t)}`;
+const ini=n=>esc(String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join(''));
+const WA='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>';
+const ICO={
+ WhatsApp:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25d366"/><g transform="translate(4 4) scale(.67)" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></g></svg>',
+ Instagram:'<svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#d62976"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+ YouTube:'<svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/></svg>',
+ Facebook:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V6a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6z" fill="#fff"/></svg>'
+};
+
+/* ----- eventos: cultos fijos + calendario ----- */
+/* EVENTOS ESPECIALES = lo que está en el Google Calendar (convivios, salidas, dinámicas…).
+   Los SERVICIOS fijos (viernes, sábado y domingo) van aparte. */
+async function eventos(desde,hasta){
+ const C=IGLESIA.calendario,out=[];
+ if(!(C.id&&C.clave)){
+  for(const e of IGLESIA.ejemplo){const d=parseF(e.fecha);if(d>=desde&&d<=hasta)out.push({d,hora:e.hora,titulo:e.titulo,texto:e.texto})}
+  return {lista:out,ejemplo:true};
+ }
+ try{
+  const u=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(C.id)}/events?key=${encodeURIComponent(C.clave)}&timeMin=${encodeURIComponent(desde.toISOString())}&timeMax=${encodeURIComponent(addD(hasta,1).toISOString())}&singleEvents=true&orderBy=startTime&maxResults=50`;
+  const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  for(const e of j.items||[]){
+   if(e.status==='cancelled')continue;
+   const all=!!(e.start&&e.start.date);
+   const d=all?parseF(e.start.date):new Date(e.start.dateTime);
+   const f=all?null:new Date(e.end.dateTime);
+   const hm=x=>`${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`;
+   out.push({d:day0(d),hora:all?'Todo el día':hm(d),fin:f?hm(f):'',titulo:e.summary||'Evento',lugar:e.location||'',texto:e.description?String(e.description).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim():''});
+  }
+  return {lista:out.filter(e=>e.d>=day0(desde)&&e.d<=hasta).sort((a,b)=>a.d-b.d||String(a.hora).localeCompare(String(b.hora)))};
+ }catch(err){return {lista:[],error:true}}
+}
+function listaHTML(ev){
+ let html='<div class="ev">',last='';
+ for(const e of ev){const k=e.d.toDateString();if(k!==last){html+=`<div class="day">${esc(fmtDia(e.d))}</div>`;last=k}
+  html+=`<div class="it"><span class="h">${esc(h12(e.hora))}</span><div><b style="color:var(--ink)">${esc(e.titulo)}</b>${e.fin?`<small>Hasta las ${esc(h12(e.fin))}</small>`:''}${e.lugar?`<small>📍 ${esc(e.lugar)}</small>`:''}${e.texto?`<small>${esc(e.texto)}</small>`:''}</div></div>`}
+ return html+'</div>';
+}
+/* entiende "esta semana", "enero", "20 de diciembre", "mañana"… */
+function rango(t){
+ const h=hoy();
+ if(/\bhoy\b/.test(t))return [h,h,'hoy'];
+ if(/pasado manana/.test(t))return [addD(h,2),addD(h,2),'pasado mañana'];
+ if(/\bmanana\b/.test(t))return [addD(h,1),addD(h,1),'mañana'];
+ if(/fin de semana/.test(t)){const s=addD(h,(6-h.getDay()+7)%7);return [addD(s,-1),addD(s,1),'este fin de semana']}
+ if(/(proxima|siguiente|que viene) semana|semana (que viene|proxima|siguiente)/.test(t)){const lun=addD(h,((8-h.getDay())%7)||7);return [lun,addD(lun,6),'la próxima semana']}
+ if(/esta semana|semana/.test(t)){const dom=addD(h,(7-h.getDay())%7);return [h,dom,'esta semana']}
+ let m=t.match(/(\d{1,2})\s*(?:de\s*)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)/);
+ if(m){const mi=MESES.indexOf(m[2]==='setiembre'?'septiembre':m[2]);let y=h.getFullYear();let d=new Date(y,mi,+m[1]);if(d<h)d=new Date(y+1,mi,+m[1]);return [d,d,fmtDia(d)]}
+ m=t.match(/\b(\d{1,2})[\/\-](\d{1,2})\b/);
+ if(m){let y=h.getFullYear();let d=new Date(y,+m[2]-1,+m[1]);if(d<h)d=new Date(y+1,+m[2]-1,+m[1]);return [d,d,fmtDia(d)]}
+ for(let i=0;i<7;i++)if(new RegExp('\\b'+DIAS[i]+'\\b').test(t)){const d=addD(h,(i-h.getDay()+7)%7);return [d,d,fmtDia(d)]}
+ if(/(proximo|siguiente) mes|mes que viene/.test(t)){const a=new Date(h.getFullYear(),h.getMonth()+1,1);return [a,new Date(a.getFullYear(),a.getMonth()+1,0),MESES[a.getMonth()]]}
+ if(/este mes|\bmes\b/.test(t))return [h,new Date(h.getFullYear(),h.getMonth()+1,0),'este mes'];
+ for(let i=0;i<12;i++){const mm=MESES[i]==='septiembre'?'(septiembre|setiembre)':MESES[i];if(new RegExp('\\b'+mm+'\\b').test(t)){let y=h.getFullYear();if(i<h.getMonth())y++;const ym=t.match(/\b(20\d\d)\b/);if(ym)y=+ym[1];const a=new Date(y,i,1),b=new Date(y,i+1,0);return [a<h?h:a,b,MESES[i]+' '+y]}}
+ return null;
+}
+
+/* ----- respuestas ----- */
+let espera=null,pet={};
+const CH_INI=['Eventos especiales','Servicios en la iglesia','Pedir oración','Dar ofrenda','Redes sociales','¿Quién es el pastor?','Líderes de la iglesia'];
+async function responder(texto){
+ const t=norm(texto);
+ // flujos en curso
+ if(espera==='oracion_texto'){pet.texto=texto;espera='oracion_nombre';return {html:'<span class="step">Paso 2 de 3</span><p>Gracias por confiar en nosotros. ¿Cuál es tu nombre?</p><small>Si prefieres no decirlo, toca "Anónimo".</small>',chips:['Anónimo']}}
+ if(espera==='oracion_nombre'){pet.nombre=/^anonim/.test(t)?'Anónimo':texto;espera='oracion_priv';return {html:'<span class="step">Paso 3 de 3</span><p>¿Quieres que tu petición sea <b>privada</b> (solo para el pastor) o que la iglesia ore contigo?</p>',chips:['Privada, solo el pastor','Que la iglesia ore']}}
+ if(espera==='oracion_priv'){espera=null;const priv=/priv|pastor/.test(t);const msg=`🙏 *Petición de oración*\nNombre: ${pet.nombre}\n${priv?'Privada: solo para el pastor\n':''}\n${pet.texto}`;
+  return {html:`<p>Tu petición está lista. Toca el botón y se abrirá WhatsApp con el mensaje escrito para la iglesia. Solo falta tocar <b>enviar</b>.</p><div class="fld"><div><small>Tu petición${priv?' · privada':''}</small>${esc(pet.texto)}</div></div><div class="act"><a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA} Enviar por WhatsApp</a></div><p style="margin-top:10px"><small>«Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.» 1 Pedro 5:7</small></p>`,chips:CH_INI}}
+ if(espera==='evento_cuando'){const r=rango(t);if(r){espera=null;return await respEventos(r)}}
+ if(espera==='ofrenda_donde'){if(/exterior|extranjero|fuera|internacional|otro pais|iban|swift/.test(t)){espera=null;return ofrenda('exterior')}if(/uk|reino unido|local|aqui|inglaterra|sort/.test(t)){espera=null;return ofrenda('uk')}}
+
+ if(/^(hola|buenas|buenos|saludos|hey|bendiciones|dios le bendiga|dios te bendiga)/.test(t))return bienvenida();
+ if(/gracias|amen|bendecido|excelente|perfecto/.test(t)&&t.length<40)return {html:'<p>¡Amén! Para eso estamos. Dios te bendiga. ¿Te ayudo con algo más?</p>',chips:CH_INI};
+ if(/\b(oracion|oraciones|orar|oren|ore por|oremos|orando|peticion|intercesion)/.test(t)){espera='oracion_texto';pet={};return {html:'<span class="step">Paso 1 de 3</span><p>Con gusto oramos por ti. 🙏</p><p>Escribe tu <b>petición de oración</b>: por qué o por quién quieres que oremos.</p><small>Si cambias de idea, toca ← Atrás o Menú.</small>'}}
+ if(/ofrend|diezm|donac|donar|dona |apoyar|apoyo|transferencia|cuenta banc|sort code|iban|ofrecer/.test(t)){
+  if(/exterior|extranjero|fuera|internacional|otro pais|iban|swift/.test(t))return ofrenda('exterior');
+  if(/uk|reino unido|local|inglaterra|sort/.test(t))return ofrenda('uk');
+  espera='ofrenda_donde';return {html:'<p>Gracias por apoyar la obra. ¿Desde dónde quieres enviar tu ofrenda, diezmo o donación?</p>',chips:['Desde Reino Unido','Desde el exterior']}}
+ if(/redes|facebook|instagram|youtube|whatsapp|contacto|contactar|escribir|telefono|numero/.test(t))return redes();
+ if(/pastor/.test(t)&&!/lider|junta|trustee/.test(t))return pastor();
+ if(/lider|trustee|junta|directiva|con quien|quien(es)? (dirige|manda|esta a cargo)|organizacion/.test(t))return lideres();
+ if(/mision|vision|que creen|quienes son/.test(t))return {html:`<p><b>Nuestra misión</b><br>${esc(IGLESIA.mision)}</p><p><b>Nuestra visión</b><br>${esc(IGLESIA.vision)}</p>`,chips:CH_INI};
+ if(/salva|aceptar a jesus|conocer a (dios|jesus)|quiero a jesus|convertir/.test(t))return {html:'<p>¡Qué alegría que quieras conocer a Jesús!</p><p>Creemos que la salvación es un regalo de Dios: Jesús vino, enviado por el Padre, a dar su vida para perdonar nuestros pecados. No vino a condenarte, sino a salvarte.</p><p><small>«Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.» Romanos 10:9</small></p><div class="act"><a class="btn wa" href="'+esc(waLink('Hola, quiero aceptar a Jesús y saber más sobre la salvación.'))+'" target="_blank" rel="noopener">'+WA+' Quiero hablar con alguien</a></div>',chips:['Servicios en la iglesia','Pedir oración']};
+ if(/direcc|donde (esta|queda|es)|ubicac|como llego|mapa|lugar/.test(t))return lugar();
+ if(/horari|culto|servicio|reunion|reunen|a que hora|misa|escuela biblica|ninos/.test(t)&&!/evento|especial|convivio|salida/.test(t))return horarios();
+ const r=rango(t);
+ if(/evento|actividad|agenda|calendario|que hay|programa|planes|especial|convivio|salida|dinamica|retiro|campamento|paseo/.test(t)||r){
+  if(r)return await respEventos(r);
+  espera='evento_cuando';return {html:'<p>🎉 <b>Eventos especiales</b>: convivios, salidas y actividades de la iglesia.</p><p>¿De qué fechas quieres saber? Escribe, por ejemplo, <b>esta semana</b>, <b>enero</b> o <b>20 de diciembre</b>.</p>',chips:['Esta semana','Este fin de semana','Este mes','Enero','Febrero']};
+ }
+ return {html:'<p>No estoy seguro de haber entendido. 🙂 Puedo ayudarte con:</p><p>• Servicios en la iglesia (viernes, sábado y domingo) y dirección<br>• Eventos especiales (de una semana, un mes o una fecha)<br>• Pedir oración por WhatsApp<br>• Ofrendas desde Reino Unido o el exterior<br>• Redes sociales<br>• El pastor y los líderes</p>',chips:CH_INI};
+}
+const SERV_TXT='<p style="margin-top:10px"><small>⛪ <b style="color:var(--gold)">Servicios en la iglesia</b> (cada semana): viernes Oración 7 pm · sábado Alabanza y Predicación 6 pm · domingo Alabanza y Predicación 10 am.</small></p>';
+async function respEventos([a,b,etq]){
+ const r=await eventos(a,b);
+ const ch=['Próxima semana','Este mes','Enero','Febrero','Servicios en la iglesia'];
+ if(r.error)return {html:'<p>No pude conectarme al calendario de eventos en este momento. 😕 Intenta de nuevo en un rato.</p>'+SERV_TXT,chips:ch};
+ if(!r.lista.length)return {html:`<p>No hay <b>eventos especiales</b> programados para <b>${esc(etq)}</b>.</p><p>Cuando la iglesia tenga un convivio, una salida o una actividad, aparecerá aquí.</p>${SERV_TXT}`,chips:ch};
+ return {html:`<p>🎉 <b>Eventos especiales</b> de <b>${esc(etq)}</b>:</p>${listaHTML(r.lista)}${r.ejemplo?'<p style="margin-top:6px"><small>Eventos de ejemplo.</small></p>':''}${SERV_TXT}`,chips:ch};
+}
+const MENU=[['⛪','Servicios en la iglesia','Servicios en la iglesia','Viernes, sábado y domingo'],['🎉','Eventos especiales','Eventos especiales','Convivios, salidas y actividades'],['🙏','Pedir oración','Pedir oración','Envíanos tu petición por WhatsApp'],['💛','Ofrenda y diezmo','Dar ofrenda','Desde Reino Unido o el exterior'],['📱','Redes sociales','Redes sociales','WhatsApp, Instagram, YouTube, Facebook'],['👥','Pastor y líderes','Líderes de la iglesia','Con quién hablar'],['📍','Dirección','Dirección','Cómo llegar a la iglesia'],['✝️','Conocer a Jesús','Quiero conocer a Jesús','Da el primer paso']];
+const menuHTML=()=>`<div class="menu">${MENU.map(m=>`<button data-say="${esc(m[2])}"><i>${m[0]}</i><span>${esc(m[1])}<small>${esc(m[3])}</small></span></button>`).join('')}</div>`;
+function bienvenida(){return {html:'<p>¡Hola! Bienvenido a la <b>Iglesia Latina Jesucristo es el Camino</b>. Dios te bendiga. 🙏</p><p>Soy el asistente virtual de la iglesia. Elige una opción del menú o escríbeme tu pregunta:</p>'+menuHTML(),chips:[],home:true}}
+function menu(){espera=null;return {html:'<p>Este es el <b>menú principal</b>. ¿En qué te ayudo?</p>'+menuHTML(),chips:[],home:true}}
+function horarios(){return {html:`<p>⛪ <b>Servicios en la iglesia</b>, cada semana:</p><div class="ev">${IGLESIA.cultos.map(c=>`<div class="it"><span class="h">${DIAS[c.dia].replace('miercoles','miércoles').replace('sabado','sábado').replace(/^./,x=>x.toUpperCase())}</span><div>${esc(c.nombre)}<small>${h12(c.ini)} – ${h12(c.fin)}</small></div></div>`).join('')}</div><p style="margin-top:8px">📍 ${esc(IGLESIA.direccion)}</p><div class="act"><a class="btn" href="${esc(IGLESIA.mapa)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`,chips:['Eventos especiales','Dar ofrenda','Pedir oración']}}
+function lugar(){return {html:`<p>Nos reunimos en:</p><p>📍 <b>${esc(IGLESIA.direccion)}</b></p><div class="act"><a class="btn" href="${esc(IGLESIA.mapa)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`,chips:['Servicios en la iglesia','Eventos especiales']}}
+function ofrenda(tipo){const ex=tipo==='exterior';return {html:`<p>${ex?'Para enviar <b>desde el exterior</b> (transferencia internacional):':'Para enviar <b>desde Reino Unido</b> (transferencia local):'}</p>${IGLESIA.banco[tipo].map(f=>`<div class="fld"><div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div><button class="cp" data-copy="${esc(f[1])}">Copiar</button></div>`).join('')}<p style="margin-top:10px"><small>«Dios ama al dador alegre.» 2 Corintios 9:7</small></p>`,chips:[ex?'Desde Reino Unido':'Desde el exterior','Redes sociales','Pedir oración']}}
+function redes(){const R=IGLESIA.redes,L=[['WhatsApp','https://wa.me/'+IGLESIA.whatsapp],['Instagram',R.instagram],['YouTube',R.youtube],['Facebook',R.facebook]];return {html:`<p>Estas son nuestras redes. Toca la que quieras:</p><div class="soc">${L.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${ICO[l[0]]}${l[0]}</a>`).join('')}</div><p style="margin-top:8px"><small>WhatsApp: +44 7586 487028</small></p>`,chips:['Servicios en la iglesia','Eventos especiales']}}
+function pastor(){const P=IGLESIA.pastor;return {html:`<div class="pc"><span class="av">${ini(P.nombre)}</span><div><b>${esc(P.nombre)}</b><br><small>${esc(P.cargo)}</small></div></div><p style="margin-top:10px">El pastor <b>${esc(P.nombre)}</b> es el fundador de la iglesia y su guía espiritual.</p><p>Para cualquier consulta, puedes dirigirte a la junta directiva.</p>`,chips:['Líderes de la iglesia','Pedir oración','Redes sociales']}}
+function lideres(){const P=IGLESIA.pastor,J=IGLESIA.junta;return {html:`<p>Así está organizada la iglesia:</p><div class="org"><div class="pc"><span class="av">${ini(P.nombre)}</span><div><b>${esc(P.nombre)}</b><br><small>${esc(P.cargo)}</small></div></div><div class="stem"></div><div class="mem">${J.miembros.map(m=>`<div class="mc"><span class="av">${ini(m)}</span><span>${esc(m)}<small>Trustee</small></span></div>`).join('')}</div></div><p style="margin-top:10px"><b>${esc(J.titulo)}</b>: toda consulta de los hermanos se dirige a la junta, que en lo espiritual está sujeta al pastor.</p><div class="act"><a class="btn wa" href="${esc(waLink('Hola, quisiera hacer una consulta a la junta directiva de la iglesia.'))}" target="_blank" rel="noopener">${WA} Escribir a la junta</a></div>`,chips:['¿Quién es el pastor?','Servicios en la iglesia']}}
+
+/* ----- chat ----- */
+const log=$('log');
+function add(html,who){const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;if(!/typing/.test(html))d.insertAdjacentHTML('beforeend',`<span class="tm">${new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}${who==='me'?' ✓✓':''}</span>`);log.appendChild(d);if(who==='bot'&&d.offsetHeight>log.clientHeight*.7)log.scrollTop=d.offsetTop-log.offsetTop-8;else log.scrollTop=log.scrollHeight;return d}
+function chips(list){$('chips').innerHTML=(list||[]).map(c=>`<button class="chip${/^(← |🏠 )/.test(c)?' nav':''}">${esc(c)}</button>`).join('')}
+/* historial para poder ir atrás */
+const pila=[];
+function mostrar(r){add(r.html,'bot');pila.push({r,espera,pet:{...pet}});pintarNav(r.chips)}
+function pintarNav(list){
+ const nav=pila.length>1?['← Atrás']:[];
+ if(!(pila.at(-1)||{}).r?.home)nav.push('🏠 Menú');
+ chips([...nav,...(list||[])]);
+ $('back').hidden=pila.length<=1;
+}
+function atras(){
+ if(pila.length<=1){const r=menu();pila.length=0;mostrar(r);return}
+ pila.pop();const prev=pila.pop();
+ espera=prev.espera;pet={...prev.pet};
+ add('<p><small>↩ Volviste al paso anterior</small></p>'+prev.r.html,'bot');
+ pila.push(prev);pintarNav(prev.r.chips);
+}
+async function enviar(texto){
+ texto=texto.trim();if(!texto)return;
+ add(texto,'me');$('q').value='';chips([]);
+ const t=norm(texto);
+ if(/^(← )?(atras|volver|regresar|anterior)$/.test(t.replace('← ',''))||texto==='← Atrás'){atras();return}
+ if(/^(🏠 )?(menu|menu principal|inicio|cancelar|salir|empezar de nuevo)$/.test(t.replace('🏠 ',''))||texto==='🏠 Menú'){espera=null;pet={};mostrar(menu());return}
+ if(MENU.some(m=>m[2]===texto)||CH_INI.includes(texto)){espera=null;pet={}}
+ const ty=add('<div class="typing"><i></i><i></i><i></i></div>','bot');ty.style.padding='0';
+ const [r]=await Promise.all([responder(texto),new Promise(res=>setTimeout(res,550))]);
+ ty.remove();mostrar(r);
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();enviar($('q').value)});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)enviar(c.textContent)});
+log.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(err){try{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}b.textContent=ok?'Copiado ✓':'Mantén presionado';b.classList.toggle('done',ok);setTimeout(()=>{b.textContent='Copiar';b.classList.remove('done')},1800)});
+$('back').addEventListener('click',()=>{add('← Atrás','me');atras()});
+$('home').addEventListener('click',()=>enviar('🏠 Menú'));
+log.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)enviar(s.dataset.say)});
+log.insertAdjacentHTML('afterbegin','<div class="card0"><img src="icons/avatar.png?v=2" alt=""><b>Iglesia Jesucristo es el Camino</b><span>Asistente virtual · responde al instante</span><em>221 High St, Gateshead</em></div>');
+mostrar(bienvenida());log.scrollTop=0;
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+}
+</script>
+</body>
+</html>
