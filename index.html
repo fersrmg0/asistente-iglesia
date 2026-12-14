@@ -221,7 +221,7 @@ function rango(t){
  if(m){let y=h.getFullYear();let d=new Date(y,+m[2]-1,+m[1]);if(d<h)d=new Date(y+1,+m[2]-1,+m[1]);return [d,d,fmtDia(d)]}
  for(let i=0;i<7;i++)if(new RegExp('\\b'+DIAS[i]+'\\b').test(t)){const d=addD(h,(i-h.getDay()+7)%7);return [d,d,fmtDia(d)]}
  if(/(proximo|siguiente) mes|mes que viene/.test(t)){const a=new Date(h.getFullYear(),h.getMonth()+1,1);return [a,new Date(a.getFullYear(),a.getMonth()+1,0),MESES[a.getMonth()]]}
- if(/este mes|\bmes\b/.test(t))return [h,new Date(h.getFullYear(),h.getMonth()+1,0),'este mes'];
+ if(/este mes|\bmes\b/.test(t))return [h,new Date(h.getFullYear(),h.getMonth()+1,0),MESES[h.getMonth()]+' '+h.getFullYear()];
  for(let i=0;i<12;i++){const mm=MESES[i]==='septiembre'?'(septiembre|setiembre)':MESES[i];if(new RegExp('\\b'+mm+'\\b').test(t)){let y=h.getFullYear();if(i<h.getMonth())y++;const ym=t.match(/\b(20\d\d)\b/);if(ym)y=+ym[1];const a=new Date(y,i,1),b=new Date(y,i+1,0);return [a<h?h:a,b,MESES[i]+' '+y]}}
  return null;
 }
@@ -239,6 +239,7 @@ async function responder(texto){
  if(espera==='evento_cuando'){const r=rango(t);if(r){espera=null;return await respEventos(r)}}
  if(espera==='ofrenda_donde'){if(/exterior|extranjero|fuera|internacional|otro pais|iban|swift/.test(t)){espera=null;return ofrenda('exterior')}if(/uk|reino unido|local|aqui|inglaterra|sort/.test(t)){espera=null;return ofrenda('uk')}}
 
+ if(/^(otro mes|elegir (un |otro )?mes|ver otro mes)$/.test(t))return otroMes();
  if(/^(hola|buenas|buenos|saludos|hey|bendiciones|dios le bendiga|dios te bendiga)/.test(t))return bienvenida();
  if(/gracias|amen|bendecido|excelente|perfecto/.test(t)&&t.length<40)return {html:'<p>¡Amén! Para eso estamos. Dios te bendiga. ¿Te ayudo con algo más?</p>',chips:CH_INI};
  if(/\b(oracion|oraciones|orar|oren|ore por|oremos|orando|peticion|intercesion)/.test(t)){espera='oracion_texto';pet={};return {html:'<span class="step">Paso 1 de 3</span><p>Con gusto oramos por ti. 🙏</p><p>Escribe tu <b>petición de oración</b>: por qué o por quién quieres que oremos.</p><small>Si cambias de idea, toca ← Atrás o Menú.</small>'}}
@@ -256,17 +257,24 @@ async function responder(texto){
  const r=rango(t);
  if(/evento|actividad|agenda|calendario|que hay|programa|planes|especial|convivio|salida|dinamica|retiro|campamento|paseo/.test(t)||r){
   if(r)return await respEventos(r);
-  espera='evento_cuando';return {html:'<p>🎉 <b>Eventos especiales</b>: convivios, salidas y actividades de la iglesia.</p><p>¿De qué fechas quieres saber? Escribe, por ejemplo, <b>esta semana</b>, <b>enero</b> o <b>20 de diciembre</b>.</p>',chips:['Esta semana','Este fin de semana','Este mes','Enero','Febrero']};
+  const h=hoy();return await respEventos([h,new Date(h.getFullYear(),h.getMonth()+1,0),MESES[h.getMonth()]+' '+h.getFullYear()]);
  }
  return {html:'<p>No estoy seguro de haber entendido. 🙂 Puedo ayudarte con:</p><p>• Servicios en la iglesia (viernes, sábado y domingo) y dirección<br>• Eventos especiales (de una semana, un mes o una fecha)<br>• Pedir oración por WhatsApp<br>• Ofrendas desde Reino Unido o el exterior<br>• Redes sociales<br>• El pastor y los líderes</p>',chips:CH_INI};
 }
 const SERV_TXT='<p style="margin-top:10px"><small>⛪ <b style="color:var(--gold)">Servicios en la iglesia</b> (cada semana): viernes Oración 7 pm · sábado Alabanza y Predicación 6 pm · domingo Alabanza y Predicación 10 am.</small></p>';
+const Mes=i=>MESES[i].charAt(0).toUpperCase()+MESES[i].slice(1);
+function siguientes(desde,n){const out=[];for(let k=1;k<=n;k++){const d=new Date(desde.getFullYear(),desde.getMonth()+k,1);out.push(Mes(d.getMonth())+' '+d.getFullYear())}return out}
+function otroMes(){const h=hoy();const lista=[Mes(h.getMonth())+' '+h.getFullYear(),...siguientes(h,11)];
+ return {html:`<p>📅 ¿De qué mes quieres ver los <b>eventos especiales</b>?</p><div class="menu">${lista.map(m=>`<button data-say="${esc(m)}"><i>📅</i><span>${esc(m)}</span></button>`).join('')}</div>`,chips:['Servicios en la iglesia']}}
 async function respEventos([a,b,etq]){
  const r=await eventos(a,b);
- const ch=['Próxima semana','Este mes','Enero','Febrero','Servicios en la iglesia'];
+ const sig=siguientes(a,1)[0];
+ const ch=[sig,'Otro mes','Servicios en la iglesia'];
+ const pregunta=`<p style="margin-top:10px">¿Quieres ver los eventos de <b>${esc(sig)}</b> o de otro mes?</p>`;
+ const titulo=etq.charAt(0).toUpperCase()+etq.slice(1);
  if(r.error)return {html:'<p>No pude conectarme al calendario de eventos en este momento. 😕 Intenta de nuevo en un rato.</p>'+SERV_TXT,chips:ch};
- if(!r.lista.length)return {html:`<p>No hay <b>eventos especiales</b> programados para <b>${esc(etq)}</b>.</p><p>Cuando la iglesia tenga un convivio, una salida o una actividad, aparecerá aquí.</p>${SERV_TXT}`,chips:ch};
- return {html:`<p>🎉 <b>Eventos especiales</b> de <b>${esc(etq)}</b>:</p>${listaHTML(r.lista)}${r.ejemplo?'<p style="margin-top:6px"><small>Eventos de ejemplo.</small></p>':''}${SERV_TXT}`,chips:ch};
+ if(!r.lista.length)return {html:`<p>🎉 <b>Eventos especiales · ${esc(titulo)}</b></p><p>No hay eventos especiales programados para estas fechas. Cuando la iglesia tenga un convivio, una salida o una actividad, aparecerá aquí.</p>${pregunta}${SERV_TXT}`,chips:ch};
+ return {html:`<p>🎉 <b>Eventos especiales · ${esc(titulo)}</b></p>${listaHTML(r.lista)}${r.ejemplo?'<p style="margin-top:6px"><small>Eventos de ejemplo.</small></p>':''}${pregunta}${SERV_TXT}`,chips:ch};
 }
 const MENU=[['⛪','Servicios en la iglesia','Servicios en la iglesia','Viernes, sábado y domingo'],['🎉','Eventos especiales','Eventos especiales','Convivios, salidas y actividades'],['🙏','Pedir oración','Pedir oración','Envíanos tu petición por WhatsApp'],['💛','Ofrenda y diezmo','Dar ofrenda','Desde Reino Unido o el exterior'],['📱','Redes sociales','Redes sociales','WhatsApp, Instagram, YouTube, Facebook'],['👥','Pastor y líderes','Líderes de la iglesia','Con quién hablar'],['📍','Dirección','Dirección','Cómo llegar a la iglesia'],['✝️','Conocer a Jesús','Quiero conocer a Jesús','Da el primer paso']];
 const menuHTML=()=>`<div class="menu">${MENU.map(m=>`<button data-say="${esc(m[2])}"><i>${m[0]}</i><span>${esc(m[1])}<small>${esc(m[3])}</small></span></button>`).join('')}</div>`;

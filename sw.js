@@ -1,6 +1,6 @@
 /* Service worker de la app de la iglesia.
    Cambia el número de VERSION cada vez que subas un index.html nuevo. */
-const VERSION = 'asistente-v3';
+const VERSION = 'asistente-v4';
 const ARCHIVOS = [
   './',
   './index.html',
