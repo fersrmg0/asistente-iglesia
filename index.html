@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1734">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Asistente de la Iglesia Jesucristo es el Camino</title>
 <meta name="claude:search" content="Asistente de chat de una iglesia hispana: la persona pregunta y recibe respuestas sobre eventos de la semana o de un mes, horarios de culto, dirección, petición de oración enviada por WhatsApp, ofrendas desde Reino Unido o el exterior con datos para copiar, redes sociales, pastor y junta directiva. Botones de respuesta rápida, estilo app de mensajería azul marino y dorado.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +106,7 @@ form{display:flex;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-botto
 <div class="app">
 <header>
 <button class="hb" id="back" aria-label="Atrás" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="av0"><img src="icons/avatar.png?v=2" alt="" width="44" height="44"></div>
+<div class="av0"><img src="avatar.png?v=2" alt="" width="44" height="44"></div>
 <div style="flex:1"><b>Asistente Iglesia</b><span class="on"><i></i>en línea</span></div>
 <button class="hb" id="home" aria-label="Menú principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Menú</span></button>
 </header>
@@ -316,7 +316,7 @@ log.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');i
 $('back').addEventListener('click',()=>{add('← Atrás','me');atras()});
 $('home').addEventListener('click',()=>enviar('🏠 Menú'));
 log.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)enviar(s.dataset.say)});
-log.insertAdjacentHTML('afterbegin','<div class="card0"><img src="icons/avatar.png?v=2" alt=""><b>Iglesia Jesucristo es el Camino</b><span>Asistente virtual · responde al instante</span><em>221 High St, Gateshead</em></div>');
+log.insertAdjacentHTML('afterbegin','<div class="card0"><img src="avatar.png?v=2" alt=""><b>Iglesia Jesucristo es el Camino</b><span>Asistente virtual · responde al instante</span><em>221 High St, Gateshead</em></div>');
 mostrar(bienvenida());log.scrollTop=0;
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }

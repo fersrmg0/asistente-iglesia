@@ -1,17 +1,17 @@
 /* Service worker de la app de la iglesia.
    Cambia el número de VERSION cada vez que subas un index.html nuevo. */
-const VERSION = 'asistente-v2';
+const VERSION = 'asistente-v3';
 const ARCHIVOS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/avatar.png',
-  './icons/logo-full.png',
-  './icons/logo-mark.png'
+  './icon-192.png',
+  './icon-512.png',
+  './maskable-512.png',
+  './apple-touch-icon.png',
+  './avatar.png',
+  './logo-full.png',
+  './logo-mark.png'
 ];
 
 self.addEventListener('install', e => {
