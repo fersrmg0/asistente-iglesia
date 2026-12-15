@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Asistente de la Iglesia Jesucristo es el Camino</title>
-<meta name="claude:search" content="Asistente de chat de una iglesia hispana: la persona pregunta y recibe respuestas sobre eventos de la semana o de un mes, horarios de culto, dirección, petición de oración y mensajes enviados desde el chat, ofrendas desde Reino Unido o el exterior con datos para copiar, redes sociales, pastor y junta directiva. Botones de respuesta rápida, estilo app de mensajería azul marino y dorado.">
+<meta name="claude:search" content="Asistente de chat de una iglesia hispana: la persona pregunta y recibe respuestas sobre eventos de la semana o de un mes, horarios de culto, dirección, petición de oración y mensajes enviados desde el chat, donaciones, ofrendas y diezmos desde Reino Unido o el exterior con datos para copiar, redes sociales, pastor y junta directiva. Botones de respuesta rápida, estilo app de mensajería azul marino y dorado.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -96,6 +96,13 @@ header>div{min-width:0}
 .soc a{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:12px;border:1px solid var(--line);padding:0 10px;color:var(--ink);text-decoration:none;font-weight:600;background:rgba(255,255,255,.03)}
 .soc svg{width:24px;height:24px;flex:none}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mtn{display:block;width:100%;height:auto;border-radius:12px;margin:6px 0 10px;background:#0b1734}
+.mtn .nd text{font:600 11px Inter,sans-serif;fill:#f7f1e3}
+.pk{color:var(--gold);font-size:12px;font-weight:700;display:block}
+.ph{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.15;margin:2px 0 8px;display:block;color:var(--ink)}
+.ph em{color:var(--gold)}
+.sum2{border:1px solid #6b5a3a;border-radius:12px;padding:9px 11px;background:rgba(233,189,98,.12);font-weight:600;margin-top:8px;font-size:15px}
+.dots{display:flex;gap:5px;margin:2px 0 6px}.dots i{flex:1;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--gold)}
 .opts button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(233,189,98,.1);color:var(--ink);font-weight:700;font-size:16px;text-align:start;padding:10px 14px}
 .opts button::after{content:"›";font-size:24px;line-height:1;color:var(--gold)}
 .opts button:active{background:rgba(233,189,98,.25)}
@@ -109,70 +116,71 @@ form{display:flex;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-botto
 #q{flex:1;font-size:16px;color:var(--ink);background:#0f1d42;border:1px solid var(--line);border-radius:24px;padding:12px 16px}
 #send{width:50px;height:50px;border-radius:50%;border:0;background:var(--gold);display:grid;place-items:center;flex:none}
 .demo{color:var(--mute);font-size:12px;text-align:center;padding:2px 0 0}
+.lg{flex:none;display:flex;height:36px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lg button{border:0;background:none;color:var(--mute);font-weight:700;font-size:12px;padding:0 8px;min-width:34px}
+.lg button.on{background:var(--gold);color:#0b1734}
+header{gap:8px!important;padding-left:12px!important;padding-right:12px!important}
+@media(max-width:430px){.hb span{display:none}header b{font-size:15px!important}.av0{width:40px!important;height:40px!important}}
 </style>
 <div class="app">
 <header>
 <button class="hb" id="back" aria-label="Atrás" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="av0"><img src="avatar.png?v=2" alt="" width="44" height="44"></div>
-<div style="flex:1"><b>Asistente Iglesia</b><span class="on"><i></i>en línea</span></div>
-<button class="hb" id="home" aria-label="Menú principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Menú</span></button>
+<div style="flex:1"><b id="t-title">Asistente Iglesia</b><span class="on"><i></i><em id="t-on" style="font-style:normal">en línea</em></span></div>
+<div class="lg" role="group" aria-label="Idioma / Language"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div>
+<button class="hb" id="home" aria-label="Menú principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span id="t-menu">Menú</span></button>
 </header>
 <div id="log" aria-live="polite"></div>
 <input id="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <form id="f"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta"><button id="send" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b1734"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
 </div>
-
 <script>
 {
 /* =========================================================
-   DATOS DE LA IGLESIA — los mismos de la plataforma
+   DATOS DE LA IGLESIA
    ========================================================= */
 const IGLESIA={
- nombre:'Iglesia Latina Jesucristo es el Camino',
  whatsapp:'447586487028',
  direccion:'221 High St, Gateshead NE8 1AS',
  mapa:'https://www.google.com/maps/search/?api=1&query=221+High+St+Gateshead+NE8+1AS',
  redes:{facebook:'https://www.facebook.com/share/1DkNerarsm/',youtube:'https://youtube.com/@churchjesuschrististheway',instagram:'https://www.instagram.com/churchjesuschrististheway'},
- mision:'Enseñar el Evangelio y llevar las buenas nuevas de salvación a todo el mundo, mostrando que en Jesucristo toda persona puede encontrar el perdón de sus pecados.',
- vision:'Ver la visión de Jesús hecha realidad: buscar y salvar lo que se había perdido, ganando más almas para el Reino de Dios.',
- // cultos fijos: dia 0=domingo … 5=viernes, 6=sábado
- cultos:[
-  {dia:5,ini:'19:00',fin:'21:00',nombre:'Oración'},
-  {dia:6,ini:'18:00',fin:'20:00',nombre:'Alabanza y Predicación'},
-  {dia:0,ini:'10:00',fin:'12:00',nombre:'Alabanza y Predicación'},
-  {dia:0,ini:'11:00',fin:'12:00',nombre:'Escuela Bíblica para niños (3 a 8 años)'}
- ],
- pastor:{nombre:'Gregorio Rosales',cargo:'Pastor principal y fundador'},
- junta:{titulo:'Junta directiva (Trustees)',miembros:['Diana García','Noé Catota','Kevin Castro','Luis Enrique']},
- banco:{
-  uk:[['Nombre','Jesucristo es el Camino'],['Sort code','30-54-66'],['Número de cuenta','46979460']],
-  exterior:[['Nombre','Jesucristo es el Camino'],['IBAN','GB35LOYD30546646979460'],['BIC / SWIFT','LOYDGB21F95']]
- },
- /* GOOGLE CALENDAR: mismo ID y clave de la plataforma. Vacíos = eventos de ejemplo. */
  web3forms:'b3d8326f-9da5-4592-baa1-3a44d245d61a',   // clave de Web3Forms (los mensajes llegan a iglesialatina360@gmail.com)
  calendario:{id:'iglesialatina360@gmail.com',clave:'AIzaSyD2XikVmByu-D-XDmxoRFntjeYYTLuPnAE'},
- ejemplo:[
-  {fecha:'2026-12-20',hora:'10:00',titulo:'Cantata de Navidad',texto:'Alabanza, drama de los niños y convivio.'},
-  {fecha:'2026-12-24',hora:'19:00',titulo:'Culto de Nochebuena',texto:'Celebramos juntos el nacimiento de Jesús.'},
-  {fecha:'2026-12-31',hora:'21:00',titulo:'Vigilia de fin de año',texto:'Damos gracias por el año y oramos por el que viene.'},
-  {fecha:'2027-01-09',hora:'Todo el día',titulo:'Ayuno congregacional',texto:'Inicio del año en oración y ayuno.'},
-  {fecha:'2027-01-24',hora:'10:00',titulo:'Culto de bautismos',texto:'Celebramos a quienes se bautizan.'},
-  {fecha:'2027-02-13',hora:'18:00',titulo:'Convivio de amor y amistad',texto:'Noche para las familias de la iglesia.'},
-  {fecha:'2027-02-27',hora:'10:00',titulo:'Retiro de jóvenes',texto:'Un día de alabanza, Palabra y comunión.'}
- ]
+ // servicios fijos: dia 0=domingo … 5=viernes, 6=sábado
+ cultos:[
+  {dia:5,ini:'19:00',fin:'21:00',es:'Oración',en:'Prayer'},
+  {dia:6,ini:'18:00',fin:'20:00',es:'Alabanza y Predicación',en:'Worship and Preaching'},
+  {dia:0,ini:'10:00',fin:'12:00',es:'Alabanza y Predicación',en:'Worship and Preaching'},
+  {dia:0,ini:'11:00',fin:'12:00',es:'Escuela Bíblica para niños (3 a 8 años)',en:'Children’s Bible School (ages 3 to 8)'}
+ ],
+ pastor:{nombre:'Gregorio Rosales',es:'Pastor principal y fundador',en:'Senior Pastor and Founder'},
+ junta:{es:'Junta directiva (Trustees)',en:'Board of Trustees',miembros:['Diana García','Noé Catota','Kevin Castro','Luis Enrique']},
+ banco:{
+  uk:[['Nombre','Name','Jesucristo es el Camino'],['Sort code','Sort code','30-54-66'],['Número de cuenta','Account number','46979460']],
+  exterior:[['Nombre','Name','Jesucristo es el Camino'],['IBAN','IBAN','GB35LOYD30546646979460'],['BIC / SWIFT','BIC / SWIFT','LOYDGB21F95']]
+ },
+ mision:{es:'Enseñar el Evangelio y llevar las buenas nuevas de salvación a todo el mundo, mostrando que en Jesucristo toda persona puede encontrar el perdón de sus pecados.',en:'To teach the Gospel and bring the good news of salvation to the whole world, showing that in Jesus Christ everyone can find forgiveness for their sins.'},
+ vision:{es:'Ver la visión de Jesús hecha realidad: buscar y salvar lo que se había perdido, ganando más almas para el Reino de Dios.',en:'To see the vision of Jesus fulfilled: seeking and saving that which was lost, winning more souls for the Kingdom of God.'}
 };
-/* ========================================================= */
 
+/* =========================================================
+   IDIOMA
+   ========================================================= */
+let lang='es';
+try{const g=localStorage.getItem('lang');if(g==='en'||g==='es')lang=g}catch(e){}
+const L=(es,en)=>lang==='en'?en:es;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,;:]/g,' ').replace(/\s+/g,' ').trim();
-const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const DIAS=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,"'").replace(/[¿?¡!.,;:]/g,' ').replace(/\s+/g,' ').trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const loc=()=>lang==='en'?'en-GB':'es';
 const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const hoy=()=>day0(new Date());
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const parseF=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const fmtDia=d=>{const s=d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
+const fmtDia=d=>cap(d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}));
+const nomMes=(y,m)=>cap(new Date(y,m,1).toLocaleDateString(loc(),{month:'long'}))+' '+y;
+const nomDia=i=>cap(new Date(2026,10,1+i).toLocaleDateString(loc(),{weekday:'long'}));   // 1 nov 2026 = domingo
 const h12=s=>{if(!/^\d/.test(s))return s;let [h,m]=s.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
 const waLink=t=>`https://wa.me/${IGLESIA.whatsapp}?text=${encodeURIComponent(t)}`;
 const ini=n=>esc(String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join(''));
@@ -184,15 +192,128 @@ const ICO={
  Facebook:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V6a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6z" fill="#fff"/></svg>'
 };
 
-/* ----- eventos: cultos fijos + calendario ----- */
-/* EVENTOS ESPECIALES = lo que está en el Google Calendar (convivios, salidas, dinámicas…).
-   Los SERVICIOS fijos (viernes, sábado y domingo) van aparte. */
+/* =========================================================
+   BOTONES (comando interno + texto en cada idioma)
+   ========================================================= */
+const ETQ={
+ servicios:['Servicios en la iglesia','Church services'],
+ direccion:['Dirección','Address'],
+ eventos:['Eventos especiales','Special events'],
+ conocer:['Conocer a Jesús','Know Jesus'],
+ oracion:['Pedir oración','Prayer request'],
+ lideres:['Pastor y líderes','Pastor and leaders'],
+ contacto:['Contactar a la iglesia','Contact the church'],
+ donaciones:['Donaciones','Donations'],
+ redes:['Redes sociales','Social media'],
+ pastor:['¿Quién es el pastor?','Who is the pastor?'],
+ hablar_pastor:['Hablar con el pastor','Talk to the pastor'],
+ junta:['Escribir a la junta','Write to the trustees'],
+ aceptar:['Quiero aceptar a Jesús','I want to accept Jesus'],
+ camino0:['Ver el camino desde el inicio','See the path from the start'],
+ don_uk:['Desde Reino Unido','From the UK'],
+ don_ext:['Desde el exterior','From abroad'],
+ otromes:['Otro mes','Another month'],
+ anon:['Anónimo','Anonymous'],
+ priv_si:['Privada, solo el pastor','Private, pastor only'],
+ priv_no:['Que la iglesia ore','The church may pray'],
+ no_contacto:['No, gracias','No, thanks'],
+ back:['← Volver atrás','← Go back'],
+ menu:['🏠 Menú principal','🏠 Main menu'],
+ lang_en:['Yes, continue in English 🇬🇧','Yes, continue in English 🇬🇧'],
+ lang_es:['Seguir en español','Seguir en español']
+};
+const O=(cmd,label)=>({cmd,label:label||(ETQ[cmd]?ETQ[cmd][lang==='en'?1:0]:cmd)});
+const MENU=[
+ ['⛪','servicios',['Viernes, sábado y domingo','Friday, Saturday and Sunday']],
+ ['📍','direccion',['Cómo llegar a la iglesia','How to find us']],
+ ['🎉','eventos',['Convivios, salidas y actividades','Socials, outings and activities']],
+ ['✝️','conocer',['El camino del Evangelio, paso a paso','The path of the Gospel, step by step']],
+ ['🙏','oracion',['Te acompañamos en oración','We will pray with you']],
+ ['👥','lideres',['Con quién hablar','Who to talk to']],
+ ['✉️','contacto',['Envíanos un mensaje','Send us a message']],
+ ['💛','donaciones',['Ofrendas, diezmos y apoyo a la obra','Offerings, tithes and supporting the work']],
+ ['📱','redes',['WhatsApp, Instagram, YouTube, Facebook','WhatsApp, Instagram, YouTube, Facebook']]
+];
+const menuHTML=()=>`<div class="menu">${MENU.map(m=>`<button data-cmd="${m[1]}" data-say="${esc(O(m[1]).label)}"><i>${m[0]}</i><span>${esc(O(m[1]).label)}<small>${esc(m[2][lang==='en'?1:0])}</small></span></button>`).join('')}</div>`;
+const INI=()=>[O('eventos'),O('servicios'),O('oracion'),O('donaciones'),O('redes')];
+
+/* =========================================================
+   VERSÍCULOS (español: Reina-Valera 1960 · inglés: King James Version)
+   ========================================================= */
+const V=(es,ces,en,cen)=>({es,ces,en,cen});
+const VERSOS={
+ salud:[V('Mas yo haré venir sanidad para ti, y sanaré tus heridas, dice Jehová.','Jeremías 30:17','For I will restore health unto thee, and I will heal thee of thy wounds, saith the LORD.','Jeremiah 30:17'),
+  V('Él es quien perdona todas tus iniquidades, el que sana todas tus dolencias.','Salmo 103:3','Who forgiveth all thine iniquities; who healeth all thy diseases.','Psalm 103:3'),
+  V('Y la oración de fe salvará al enfermo, y el Señor lo levantará.','Santiago 5:15','And the prayer of faith shall save the sick, and the Lord shall raise him up.','James 5:15'),
+  V('Mas él herido fue por nuestras rebeliones, molido por nuestros pecados; el castigo de nuestra paz fue sobre él, y por su llaga fuimos nosotros curados.','Isaías 53:5','But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.','Isaiah 53:5'),
+  V('Porque yo soy Jehová tu sanador.','Éxodo 15:26','For I am the LORD that healeth thee.','Exodus 15:26')],
+ finanzas:[V('Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.','Filipenses 4:19','But my God shall supply all your need according to his riches in glory by Christ Jesus.','Philippians 4:19'),
+  V('Jehová es mi pastor; nada me faltará.','Salmo 23:1','The LORD is my shepherd; I shall not want.','Psalm 23:1'),
+  V('Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.','Mateo 6:33','But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.','Matthew 6:33'),
+  V('Joven fui, y he envejecido, y no he visto justo desamparado, ni su descendencia que mendigue pan.','Salmo 37:25','I have been young, and now am old; yet have I not seen the righteous forsaken, nor his seed begging bread.','Psalm 37:25')],
+ trabajo:[V('Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.','Proverbios 16:3','Commit thy works unto the LORD, and thy thoughts shall be established.','Proverbs 16:3'),
+  V('Acuérdate de Jehová tu Dios, porque él te da el poder para hacer las riquezas.','Deuteronomio 8:18','But thou shalt remember the LORD thy God: for it is he that giveth thee power to get wealth.','Deuteronomy 8:18'),
+  V('Sea la luz de Jehová nuestro Dios sobre nosotros, y la obra de nuestras manos confirma sobre nosotros.','Salmo 90:17','And let the beauty of the LORD our God be upon us: and establish thou the work of our hands upon us.','Psalm 90:17')],
+ matrimonio:[V('Y cordón de tres dobleces no se rompe pronto.','Eclesiastés 4:12','And a threefold cord is not quickly broken.','Ecclesiastes 4:12'),
+  V('Por tanto, lo que Dios juntó, no lo separe el hombre.','Marcos 10:9','What therefore God hath joined together, let not man put asunder.','Mark 10:9'),
+  V('Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.','1 Corintios 13:7','Beareth all things, believeth all things, hopeth all things, endureth all things.','1 Corinthians 13:7'),
+  V('Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.','Colosenses 3:14','And above all these things put on charity, which is the bond of perfectness.','Colossians 3:14')],
+ hijos:[V('Y todos tus hijos serán enseñados por Jehová; y se multiplicará la paz de tus hijos.','Isaías 54:13','And all thy children shall be taught of the LORD; and great shall be the peace of thy children.','Isaiah 54:13'),
+  V('Cree en el Señor Jesucristo, y serás salvo, tú y tu casa.','Hechos 16:31','Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house.','Acts 16:31'),
+  V('Instruye al niño en su camino, y aun cuando fuere viejo no se apartará de él.','Proverbios 22:6','Train up a child in the way he should go: and when he is old, he will not depart from it.','Proverbs 22:6'),
+  V('He aquí, herencia de Jehová son los hijos; cosa de estima el fruto del vientre.','Salmo 127:3','Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.','Psalm 127:3')],
+ ansiedad:[V('Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.','Salmo 34:18','The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.','Psalm 34:18'),
+  V('La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.','Juan 14:27','Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.','John 14:27'),
+  V('Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.','Mateo 11:28','Come unto me, all ye that labour and are heavy laden, and I will give you rest.','Matthew 11:28'),
+  V('Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.','1 Pedro 5:7','Casting all your care upon him; for he careth for you.','1 Peter 5:7')],
+ duelo:[V('Él sana a los quebrantados de corazón, y venda sus heridas.','Salmo 147:3','He healeth the broken in heart, and bindeth up their wounds.','Psalm 147:3'),
+  V('Bienaventurados los que lloran, porque ellos recibirán consolación.','Mateo 5:4','Blessed are they that mourn: for they shall be comforted.','Matthew 5:4'),
+  V('Enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni habrá más llanto, ni clamor, ni dolor.','Apocalipsis 21:4','And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain.','Revelation 21:4')],
+ puertas:[V('He aquí, he puesto delante de ti una puerta abierta, la cual nadie puede cerrar.','Apocalipsis 3:8','Behold, I have set before thee an open door, and no man can shut it.','Revelation 3:8'),
+  V('Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.','Proverbios 3:5-6','Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.','Proverbs 3:5-6'),
+  V('Encomienda a Jehová tu camino, y confía en él; y él hará.','Salmo 37:5','Commit thy way unto the LORD; trust also in him; and he shall bring it to pass.','Psalm 37:5')],
+ general:[V('Por tanto, os digo que todo lo que pidiereis orando, creed que lo recibiréis, y os vendrá.','Marcos 11:24','Therefore I say unto you, What things soever ye desire, when ye pray, believe that ye receive them, and ye shall have them.','Mark 11:24'),
+  V('Y todo lo que pidiereis en oración, creyendo, lo recibiréis.','Mateo 21:22','And all things, whatsoever ye shall ask in prayer, believing, ye shall receive.','Matthew 21:22'),
+  V('Si algo pidiereis en mi nombre, yo lo haré.','Juan 14:14','If ye shall ask any thing in my name, I will do it.','John 14:14'),
+  V('Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces.','Jeremías 33:3','Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not.','Jeremiah 33:3'),
+  V('Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.','Filipenses 4:6-7','Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.','Philippians 4:6-7'),
+  V('No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.','Isaías 41:10','Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.','Isaiah 41:10'),
+  V('Claman los justos, y Jehová oye, y los libra de todas sus angustias.','Salmo 34:17','The righteous cry, and the LORD heareth, and delivereth them out of all their troubles.','Psalm 34:17'),
+  V('Porque nada hay imposible para Dios.','Lucas 1:37','For with God nothing shall be impossible.','Luke 1:37')],
+ crisis:[V('Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.','Jeremías 29:11','For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.','Jeremiah 29:11'),
+  V('Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.','Salmo 34:18','The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.','Psalm 34:18'),
+  V('No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré.','Isaías 41:10','Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee.','Isaiah 41:10'),
+  V('Yo he venido para que tengan vida, y para que la tengan en abundancia.','Juan 10:10','I am come that they might have life, and that they might have it more abundantly.','John 10:10')],
+ conocer:[V('Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.','Romanos 10:9','That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.','Romans 10:9'),
+  V('Yo soy el camino, y la verdad, y la vida; nadie viene al Padre, sino por mí.','Juan 14:6','I am the way, the truth, and the life: no man cometh unto the Father, but by me.','John 14:6')]
+};
+const DAR=V('Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre.','2 Corintios 9:7','Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.','2 Corinthians 9:7');
+const azar=a=>a[Math.floor(Math.random()*a.length)];
+const versoHTML=v=>`<p style="margin-top:8px">📖 <i>«${esc(L(v.es,v.en))}»</i><br><small>${esc(L(v.ces,v.cen))} · ${L('Reina-Valera 1960','King James Version')}</small></p>`;
+
+/* temas que detecta en las peticiones (español e inglés) */
+const TEMAS=[
+ ['salud',/enferm|salud|cancer|operacion|operar|cirugia|hospital|dolor|doctor|medic|diagnost|sanidad|sanar|sane |tumor|tratamiento|quimio|diabetes|presion alta|accidente|recupera|embaraz|\bsick|\bill\b|illness|health|surgery|operation|\bpain|diagnos|healing|\bheal|treatment|chemo|recover|pregnan/],
+ ['matrimonio',/matrimonio|espos[oa]|pareja|divorci|separa|mi relacion|novi[oa]|marido|mi mujer|marriage|husband|\bwife|spouse|partner|divorce|my relationship|boyfriend|girlfriend/],
+ ['hijos',/\bhij[oa]s?\b|\bnin[oa]s?\b|familia|mi casa|adolescente|bebe|niet[oa]|mi mama|mi papa|mis padres|herman[oa]|\bsons?\b|daughter|children|\bkids?\b|\bchild\b|family|\bteen|\bbaby|grandchild|my mum|my mom|my dad|my parents|brother|sister/],
+ ['finanzas',/dinero|deuda|finanza|renta|alquiler|pagar|\bpagos?\b|factura|economi|banco|prestamo|hipoteca|money|\bdebt|financ|\brent\b|\bbills?\b|payment|\bloan|mortgage/],
+ ['trabajo',/trabajo|empleo|desempleo|negocio|entrevista|\bjefe\b|contrato|\bjobs?\b|\bwork\b|employ|business|interview|\bboss\b|contract/],
+ ['ansiedad',/ansiedad|angustia|miedo|depresi|triste|me siento sol[oa]|soledad|estres|preocupa|nervios|panico|insomnio|anxiety|anxious|worr|\bfear|afraid|depress|\bsad\b|lonely|stress|nervous|panic|insomnia/],
+ ['duelo',/fallec|murio|muerte de|perdida de|\bluto\b|partio con el senor|passed away|\bdied\b|death of|loss of|grief|grieving|mourning|funeral/],
+ ['puertas',/papeles|visa|tramite|examen|residencia|casa nueva|mudanza|estudios|universidad|papers|immigration|\bexams?\b|residence|new house|moving house|studies|university|college/]
+];
+const CRISIS=/quiero morir|quiero morirme|me quiero morir|quitarme la vida|suicid|matarme|me voy a matar|no quiero vivir|acabar con mi vida|no vale la pena vivir|hacerme dano|desaparecer para siempre|want to die|wanna die|kill myself|end my life|take my (own )?life|don'?t want to live|do not want to live|hurt myself|harm myself|better off dead/;
+function temasDe(txt){const t=norm(txt);return TEMAS.filter(x=>x[1].test(t)).map(x=>x[0]).slice(0,2)}
+function crisisHTML(){return `<p>💛 <b>${L('No estás solo. Dios te ama, y en Él hay esperanza.','You are not alone. God loves you, and in Him there is hope.')}</b></p>${versoHTML(azar(VERSOS.crisis))}
+<p style="margin-top:10px">📞 <b>${L('Llama ahora a la iglesia. Queremos hablar contigo y orar por ti:','Call the church now. We want to talk with you and pray for you:')}</b><br><b style="font-size:18px">+44 7586 487028</b></p>
+<div class="act"><a class="btn" href="tel:+${IGLESIA.whatsapp}">📞 ${L('Llamar a la iglesia','Call the church')}</a><a class="btn wa" href="${esc(waLink(L('Hola, necesito hablar con alguien de la iglesia, por favor.','Hello, I need to talk to someone from the church, please.')))}" target="_blank" rel="noopener">${WA} WhatsApp</a></div>
+<p style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">🚨 ${L('Si sientes que estás en peligro en este momento, llama al','If you feel you are in danger right now, call')} <a href="tel:999"><b>999</b></a>.<br>${L('También puedes hablar gratis, a cualquier hora, con','You can also talk for free, any time, to')} <b>Samaritans</b>: <a href="tel:116123"><b>116 123</b></a>.</p>`}
+
+/* =========================================================
+   EVENTOS ESPECIALES (Google Calendar)
+   ========================================================= */
 async function eventos(desde,hasta){
  const C=IGLESIA.calendario,out=[];
- if(!(C.id&&C.clave)){
-  for(const e of IGLESIA.ejemplo){const d=parseF(e.fecha);if(d>=desde&&d<=hasta)out.push({d,hora:e.hora,titulo:e.titulo,texto:e.texto})}
-  return {lista:out,ejemplo:true};
- }
  try{
   const u=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(C.id)}/events?key=${encodeURIComponent(C.clave)}&timeMin=${encodeURIComponent(desde.toISOString())}&timeMax=${encodeURIComponent(addD(hasta,1).toISOString())}&singleEvents=true&orderBy=startTime&maxResults=50`;
   const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);
@@ -203,7 +324,7 @@ async function eventos(desde,hasta){
    const d=all?parseF(e.start.date):new Date(e.start.dateTime);
    const f=all?null:new Date(e.end.dateTime);
    const hm=x=>`${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`;
-   out.push({d:day0(d),hora:all?'Todo el día':hm(d),fin:f?hm(f):'',titulo:e.summary||'Evento',lugar:e.location||'',texto:e.description?String(e.description).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim():''});
+   out.push({d:day0(d),hora:all?L('Todo el día','All day'):hm(d),fin:f?hm(f):'',titulo:e.summary||L('Evento','Event'),lugar:e.location||'',texto:e.description?String(e.description).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim():''});
   }
   return {lista:out.filter(e=>e.d>=day0(desde)&&e.d<=hasta).sort((a,b)=>a.d-b.d||String(a.hora).localeCompare(String(b.hora)))};
  }catch(err){return {lista:[],error:true}}
@@ -211,220 +332,311 @@ async function eventos(desde,hasta){
 function listaHTML(ev){
  let html='<div class="ev">',last='';
  for(const e of ev){const k=e.d.toDateString();if(k!==last){html+=`<div class="day">${esc(fmtDia(e.d))}</div>`;last=k}
-  html+=`<div class="it"><span class="h">${esc(h12(e.hora))}</span><div><b style="color:var(--ink)">${esc(e.titulo)}</b>${e.fin?`<small>Hasta las ${esc(h12(e.fin))}</small>`:''}${e.lugar?`<small>📍 ${esc(e.lugar)}</small>`:''}${e.texto?`<small>${esc(e.texto)}</small>`:''}</div></div>`}
+  html+=`<div class="it"><span class="h">${esc(h12(e.hora))}</span><div><b style="color:var(--ink)">${esc(e.titulo)}</b>${e.fin?`<small>${L('Hasta las','Until')} ${esc(h12(e.fin))}</small>`:''}${e.lugar?`<small>📍 ${esc(e.lugar)}</small>`:''}${e.texto?`<small>${esc(e.texto)}</small>`:''}</div></div>`}
  return html+'</div>';
 }
-/* entiende "esta semana", "enero", "20 de diciembre", "mañana"… */
+const MES_ES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MES_EN=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const DIA_ES=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+const DIA_EN=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const mesDe=w=>{let i=MES_ES.indexOf(w==='setiembre'?'septiembre':w);if(i<0)i=MES_EN.indexOf(w);if(i<0&&/^(jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)$/.test(w))i=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(w==='sept'?'sep':w);return i};
+const MESRX='(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)';
+function rangoMes(y,m){const h=hoy(),a=new Date(y,m,1),b=new Date(y,m+1,0);return [a<h?h:a,b,nomMes(y,m)]}
+/* entiende "esta semana", "enero", "20 de diciembre", "this month", "january"… */
 function rango(t){
  const h=hoy();
- if(/\bhoy\b/.test(t))return [h,h,'hoy'];
- if(/pasado manana/.test(t))return [addD(h,2),addD(h,2),'pasado mañana'];
- if(/\bmanana\b/.test(t))return [addD(h,1),addD(h,1),'mañana'];
- if(/fin de semana/.test(t)){const s=addD(h,(6-h.getDay()+7)%7);return [addD(s,-1),addD(s,1),'este fin de semana']}
- if(/(proxima|siguiente|que viene) semana|semana (que viene|proxima|siguiente)/.test(t)){const lun=addD(h,((8-h.getDay())%7)||7);return [lun,addD(lun,6),'la próxima semana']}
- if(/esta semana|semana/.test(t)){const dom=addD(h,(7-h.getDay())%7);return [h,dom,'esta semana']}
- let m=t.match(/(\d{1,2})\s*(?:de\s*)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)/);
- if(m){const mi=MESES.indexOf(m[2]==='setiembre'?'septiembre':m[2]);let y=h.getFullYear();let d=new Date(y,mi,+m[1]);if(d<h)d=new Date(y+1,mi,+m[1]);return [d,d,fmtDia(d)]}
+ if(/\bhoy\b|\btoday\b/.test(t))return [h,h,L('hoy','today')];
+ if(/pasado manana/.test(t))return [addD(h,2),addD(h,2),L('pasado mañana','the day after tomorrow')];
+ if(/\bmanana\b|\btomorrow\b/.test(t))return [addD(h,1),addD(h,1),L('mañana','tomorrow')];
+ if(/fin de semana|weekend/.test(t)){const s=addD(h,(6-h.getDay()+7)%7);return [addD(s,-1),addD(s,1),L('este fin de semana','this weekend')]}
+ if(/(proxima|siguiente|que viene) semana|semana (que viene|proxima|siguiente)|next week/.test(t)){const lun=addD(h,((8-h.getDay())%7)||7);return [lun,addD(lun,6),L('la próxima semana','next week')]}
+ if(/esta semana|\bsemana\b|this week|\bweek\b/.test(t)){const dom=addD(h,(7-h.getDay())%7);return [h,dom,L('esta semana','this week')]}
+ let m=t.match(new RegExp('(\\d{1,2})\\s*(?:de\\s*)?'+MESRX))||t.match(new RegExp(MESRX+'\\s*(\\d{1,2})\\b'));
+ if(m){const dnum=+(/\d/.test(m[1])?m[1]:m[2]),mi=mesDe(/\d/.test(m[1])?m[2]:m[1]);let d=new Date(h.getFullYear(),mi,dnum);if(d<h)d=new Date(h.getFullYear()+1,mi,dnum);return [d,d,fmtDia(d)]}
  m=t.match(/\b(\d{1,2})[\/\-](\d{1,2})\b/);
- if(m){let y=h.getFullYear();let d=new Date(y,+m[2]-1,+m[1]);if(d<h)d=new Date(y+1,+m[2]-1,+m[1]);return [d,d,fmtDia(d)]}
- for(let i=0;i<7;i++)if(new RegExp('\\b'+DIAS[i]+'\\b').test(t)){const d=addD(h,(i-h.getDay()+7)%7);return [d,d,fmtDia(d)]}
- if(/(proximo|siguiente) mes|mes que viene/.test(t)){const a=new Date(h.getFullYear(),h.getMonth()+1,1);return [a,new Date(a.getFullYear(),a.getMonth()+1,0),MESES[a.getMonth()]]}
- if(/este mes|\bmes\b/.test(t))return [h,new Date(h.getFullYear(),h.getMonth()+1,0),MESES[h.getMonth()]+' '+h.getFullYear()];
- for(let i=0;i<12;i++){const mm=MESES[i]==='septiembre'?'(septiembre|setiembre)':MESES[i];if(new RegExp('\\b'+mm+'\\b').test(t)){let y=h.getFullYear();if(i<h.getMonth())y++;const ym=t.match(/\b(20\d\d)\b/);if(ym)y=+ym[1];const a=new Date(y,i,1),b=new Date(y,i+1,0);return [a<h?h:a,b,MESES[i]+' '+y]}}
+ if(m){let d=new Date(h.getFullYear(),+m[2]-1,+m[1]);if(d<h)d=new Date(h.getFullYear()+1,+m[2]-1,+m[1]);return [d,d,fmtDia(d)]}
+ for(let i=0;i<7;i++)if(new RegExp('\\b('+DIA_ES[i]+'|'+DIA_EN[i]+')\\b').test(t)){const d=addD(h,(i-h.getDay()+7)%7);return [d,d,fmtDia(d)]}
+ if(/(proximo|siguiente) mes|mes que viene|next month/.test(t)){const a=new Date(h.getFullYear(),h.getMonth()+1,1);return rangoMes(a.getFullYear(),a.getMonth())}
+ if(/este mes|\bmes\b|this month|\bmonth\b/.test(t))return rangoMes(h.getFullYear(),h.getMonth());
+ m=t.match(new RegExp('\\b'+MESRX+'\\b'));
+ if(m){const i=mesDe(m[1]);let y=h.getFullYear();if(i<h.getMonth())y++;const ym=t.match(/\b(20\d\d)\b/);if(ym)y=+ym[1];return rangoMes(y,i)}
  return null;
 }
+const SERV_TXT=()=>`<p style="margin-top:10px"><small>⛪ <b style="color:var(--gold)">${L('Servicios en la iglesia','Church services')}</b> ${L('(cada semana): viernes Oración 7 pm · sábado Alabanza y Predicación 6 pm · domingo Alabanza y Predicación 10 am.','(every week): Friday Prayer 7 pm · Saturday Worship and Preaching 6 pm · Sunday Worship and Preaching 10 am.')}</small></p>`;
+const claveMes=d=>`mes:${d.getFullYear()}-${d.getMonth()}`;
+function otroMes(){const h=hoy();const ops=[];for(let k=0;k<12;k++){const d=new Date(h.getFullYear(),h.getMonth()+k,1);ops.push(`<button data-cmd="${claveMes(d)}" data-say="${esc(nomMes(d.getFullYear(),d.getMonth()))}"><i>📅</i><span>${esc(nomMes(d.getFullYear(),d.getMonth()))}</span></button>`)}
+ return {html:`<p>📅 ${L('¿De qué mes quieres ver los <b>eventos especiales</b>?','Which month would you like to see <b>special events</b> for?')}</p><div class="menu">${ops.join('')}</div>`,chips:[O('servicios')]}}
+async function respEventos([a,b,etq]){
+ const r=await eventos(a,b);
+ const n=new Date(a.getFullYear(),a.getMonth()+1,1);const sig=nomMes(n.getFullYear(),n.getMonth());
+ const ch=[O(claveMes(n),sig),O('otromes'),O('servicios')];
+ const pregunta=`<p style="margin-top:10px">${L(`¿Quieres ver los eventos de <b>${esc(sig)}</b> o de otro mes?`,`Would you like to see the events for <b>${esc(sig)}</b> or another month?`)}</p>`;
+ const tit=`<p>🎉 <b>${L('Eventos especiales','Special events')} · ${esc(cap(etq))}</b></p>`;
+ if(r.error)return {html:`<p>${L('No pude conectarme al calendario de eventos en este momento. 😕 Intenta de nuevo en un rato.','I could not connect to the events calendar right now. 😕 Please try again in a little while.')}</p>${SERV_TXT()}`,chips:ch};
+ if(!r.lista.length)return {html:`${tit}<p>${L('No hay eventos especiales programados para estas fechas. Cuando la iglesia tenga un convivio, una salida o una actividad, aparecerá aquí.','There are no special events planned for these dates. When the church has a social, an outing or an activity, it will appear here.')}</p>${pregunta}${SERV_TXT()}`,chips:ch};
+ return {html:`${tit}${listaHTML(r.lista)}${pregunta}${SERV_TXT()}`,chips:ch};
+}
 
-/* ----- respuestas ----- */
+/* =========================================================
+   EL CAMINO DEL EVANGELIO (montaña dentro del chat)
+   ========================================================= */
+const PASOS=[
+ {es:{p:'Inicio',t:'Sin rumbo',k:'Inicio · donde muchos empezamos',h:'Solo, sin rumbo <em>y sin saber.</em>',x:'Muchos llegamos aquí: solos, desubicados, sin conocimiento de Dios y sin saber hacia dónde va nuestra vida. Si así te sientes hoy, no estás lejos. Este es el primer paso del camino.',s:'Reconocer que necesitamos a Dios es el comienzo.'},
+  en:{p:'Start',t:'Lost',k:'Start · where many of us begin',h:'Alone, lost <em>and unsure.</em>',x:'Many of us arrive here: alone, lost, without knowing God and without knowing where our life is going. If that is how you feel today, you are not far away. This is the first step of the path.',s:'Recognising that we need God is the beginning.'},
+  v:V('Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.','Mateo 11:28','Come unto me, all ye that labour and are heavy laden, and I will give you rest.','Matthew 11:28')},
+ {es:{p:'Paso 1',t:'La salvación',k:'Paso 1 · ¿quieres conocer acerca de la salvación?',h:'¿Qué es <em>la salvación?</em>',x:'Los cristianos creemos que la salvación es el regalo de Dios que nos rescata del pecado, que nos separa de Él, y nos da vida eterna. No se compra ni se gana con obras: se recibe por fe en Jesucristo.',s:'La salvación es un regalo que Dios te ofrece hoy.'},
+  en:{p:'Step 1',t:'Salvation',k:'Step 1 · would you like to know about salvation?',h:'What is <em>salvation?</em>',x:'As Christians we believe that salvation is God’s gift that rescues us from sin, which separates us from Him, and gives us eternal life. It cannot be bought or earned by works: it is received by faith in Jesus Christ.',s:'Salvation is a gift God offers you today.'},
+  v:V('Porque por gracia sois salvos por medio de la fe; y esto no de vosotros, pues es don de Dios.','Efesios 2:8','For by grace are ye saved through faith; and that not of yourselves: it is the gift of God.','Ephesians 2:8')},
+ {es:{p:'Paso 2',t:'Jesús, el camino',k:'Paso 2 · ¿quieres saber cómo se llega a la salvación?',h:'Por Jesús, <em>enviado por amor.</em>',x:'Jesús vino al mundo enviado por Dios Padre a dar su vida y a perdonar nuestros pecados. En ningún momento nos condena ni nos acusa por el pecado que cometemos: dio su vida para que nos arrepintamos, y en su maravillosa bondad y misericordia nos sigue mostrando su bondad para que nos arrepintamos y creamos en Él.',s:'Jesús no vino a condenarte: vino a salvarte.'},
+  en:{p:'Step 2',t:'Jesus, the way',k:'Step 2 · how do we reach salvation?',h:'Through Jesus, <em>sent in love.</em>',x:'Jesus came into the world, sent by God the Father, to give His life and forgive our sins. He never condemns or accuses us for the sin we commit: He gave His life so that we would repent, and in His wonderful goodness and mercy He keeps showing us His kindness so that we repent and believe in Him.',s:'Jesus did not come to condemn you: He came to save you.'},
+  v:V('Porque no envió Dios a su Hijo al mundo para condenar al mundo, sino para que el mundo sea salvo por él.','Juan 3:17','For God sent not his Son into the world to condemn the world; but that the world through him might be saved.','John 3:17')},
+ {es:{p:'Paso 3',t:'Aceptarle y seguirle',k:'Paso 3 · ¿qué debo hacer para vivir esto?',h:'Aceptar a Jesús <em>y seguirle.</em>',x:'Es simplemente aceptar a Jesús y reconocer que Él es mi Salvador, mi amo y mi Señor, y apartarme de todo lo malo. ¿Cómo? Leyendo su Palabra, donde están los lineamientos de cómo debo vivir apartado del mal.',s:'Un sí a Jesús cambia todo el camino.'},
+  en:{p:'Step 3',t:'Accept and follow Him',k:'Step 3 · what must I do to live this?',h:'Accept Jesus <em>and follow Him.</em>',x:'It is simply accepting Jesus and recognising that He is my Saviour, my Master and my Lord, and turning away from all that is evil. How? By reading His Word, where we find the guidelines for living away from evil.',s:'A yes to Jesus changes the whole path.'},
+  v:V('Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.','Romanos 10:9','That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.','Romans 10:9')},
+ {es:{p:'Paso 4',t:'Permanecer fiel',k:'Paso 4 · permanecer en Él',h:'Esperar su venida, <em>fieles.</em>',x:'Esperamos la venida de nuestro Señor Jesucristo con paciencia, permaneciendo fieles lo más que podamos, y recordando siempre que todo se trata de Jesús.',s:'La fe se vive un día a la vez, con los ojos en Jesús.'},
+  en:{p:'Step 4',t:'Stay faithful',k:'Step 4 · abiding in Him',h:'Waiting for His return, <em>faithful.</em>',x:'We wait for the coming of our Lord Jesus Christ with patience, staying as faithful as we can, and always remembering that it is all about Jesus.',s:'Faith is lived one day at a time, with our eyes on Jesus.'},
+  v:V('Tened también vosotros paciencia, y afirmad vuestros corazones; porque la venida del Señor se acerca.','Santiago 5:8','Be ye also patient; stablish your hearts: for the coming of the Lord draweth nigh.','James 5:8')},
+ {es:{p:'Paso 5',t:'Vida eterna',k:'Paso 5 · la cumbre',h:'Vida eterna <em>con Dios.</em>',x:'Cuando Jesús venga, obtendremos la vida eterna. El camino que empezó solo y sin rumbo termina en el cielo, con Dios, gracias a Jesús.',s:'De perdido a hijo de Dios: ese es el propósito del Evangelio.'},
+  en:{p:'Step 5',t:'Eternal life',k:'Step 5 · the summit',h:'Eternal life <em>with God.</em>',x:'When Jesus comes, we will receive eternal life. The path that began alone and lost ends in heaven, with God, thanks to Jesus.',s:'From lost to a child of God: that is the purpose of the Gospel.'},
+  v:V('Vendré otra vez, y os tomaré a mí mismo, para que donde yo estoy, vosotros también estéis.','Juan 14:3','I will come again, and receive you unto myself; that where I am, there ye may be also.','John 14:3')}
+];
+const PX=i=>PASOS[i][lang];
+const MP=[[40,196],[150,182],[95,150],[200,120],[115,88],[160,46]];
+function curva(P){let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d}
+function montana(i){
+ const lit=i>0?curva(MP.slice(0,i+1)):'';const [x,y]=MP[i];
+ return `<svg class="mtn" viewBox="0 0 300 215" role="img" aria-label="${L('Montaña del camino del Evangelio','Mountain of the path of the Gospel')}">
+<defs><radialGradient id="lx${i}"><stop offset="0" stop-color="#fff3cf"/><stop offset=".4" stop-color="#ffdc93" stop-opacity=".5"/><stop offset="1" stop-color="#ffdc93" stop-opacity="0"/></radialGradient></defs>
+<circle cx="160" cy="26" r="62" fill="url(#lx${i})"/>
+<polygon points="-10,215 40,160 80,140 160,38 205,92 230,86 310,215" fill="#24408a"/>
+<polygon points="160,38 205,92 230,86 310,215 175,215 145,120" fill="#1a2f66"/>
+<polygon points="160,38 147,62 155,58 162,70 170,58 178,64" fill="#f4ecf7" opacity=".9"/>
+<rect x="0" y="175" width="300" height="40" fill="#05091a" opacity=".45"/>
+<g stroke="#ffe8b0" stroke-width="4" stroke-linecap="round"><path d="M160,6 V34"/><path d="M150,15 H170"/></g>
+<path d="${curva(MP)}" fill="none" stroke="#5b73b8" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+${lit?`<path d="${lit}" fill="none" stroke="#ffdc93" stroke-width="3.5" stroke-linecap="round"/>`:''}
+${MP.map(([a,b],j)=>`<circle cx="${a}" cy="${b}" r="${j===i?7:5}" fill="${j<=i?'#ffdc93':'#1a2b58'}" stroke="#ffdc93" stroke-width="2"/>`).join('')}
+<circle cx="${x}" cy="${y-17}" r="11" fill="#e9bd62"/><text x="${x}" y="${y-13}" text-anchor="middle" style="font:700 ${lang==='en'?8:10}px Inter,sans-serif;fill:#0b1734">${L('Tú','You')}</text>
+</svg>`;
+}
+function caminoPaso(i,intro){
+ const s=PX(i),ult=i===PASOS.length-1,ch=[];
+ if(!ult)ch.push(O('paso:'+(i+1),`${L('Siguiente','Next')} → ${PX(i+1).p}: ${PX(i+1).t}`));
+ if(ult)ch.push(O('aceptar'));
+ ch.push(O('hablar_pastor'));
+ if(i>0)ch.push(O('paso:'+(i-1),`← ${L('Anterior','Previous')}: ${PX(i-1).p}`));
+ if(ult)ch.push(O('camino0'));
+ return {html:`${intro?`<p>✝️ ${L('Te invitamos a recorrer <b>el camino del Evangelio</b>, paso a paso: desde estar sin rumbo, hasta la vida eterna con Dios.','We invite you to walk <b>the path of the Gospel</b>, step by step: from being lost, to eternal life with God.')}</p>`:''}${montana(i)}
+<div class="dots">${PASOS.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
+<span class="pk">${s.k}</span><span class="ph">${s.h}</span>
+<p>${s.x}</p>${versoHTML(PASOS[i].v)}
+<div class="sum2">${s.s}</div>
+${i===2||ult?`<p style="margin-top:10px"><small>${L('¿Quieres hablar de esto con alguien? El pastor <b>Gregorio Rosales</b> estará feliz de escucharte.','Would you like to talk about this with someone? Pastor <b>Gregorio Rosales</b> will be happy to listen to you.')}</small></p>`:''}`,chips:ch};
+}
+
 /* =========================================================
    MENSAJES: se envían por Web3Forms (correo de la iglesia).
    WhatsApp queda como segunda opción.
    ========================================================= */
-const V=(t,c)=>({t,c});
-const VERSOS={
- salud:[V('Mas yo haré venir sanidad para ti, y sanaré tus heridas, dice Jehová.','Jeremías 30:17'),V('Él es quien perdona todas tus iniquidades, el que sana todas tus dolencias.','Salmo 103:3'),V('Y la oración de fe salvará al enfermo, y el Señor lo levantará.','Santiago 5:15'),V('Mas él herido fue por nuestras rebeliones, molido por nuestros pecados; el castigo de nuestra paz fue sobre él, y por su llaga fuimos nosotros curados.','Isaías 53:5'),V('Porque yo soy Jehová tu sanador.','Éxodo 15:26')],
- finanzas:[V('Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.','Filipenses 4:19'),V('Jehová es mi pastor; nada me faltará.','Salmo 23:1'),V('Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.','Mateo 6:33'),V('Joven fui, y he envejecido, y no he visto justo desamparado, ni su descendencia que mendigue pan.','Salmo 37:25')],
- trabajo:[V('Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.','Proverbios 16:3'),V('Acuérdate de Jehová tu Dios, porque él te da el poder para hacer las riquezas.','Deuteronomio 8:18'),V('Sea la luz de Jehová nuestro Dios sobre nosotros, y la obra de nuestras manos confirma sobre nosotros.','Salmo 90:17')],
- matrimonio:[V('Y cordón de tres dobleces no se rompe pronto.','Eclesiastés 4:12'),V('Por tanto, lo que Dios juntó, no lo separe el hombre.','Marcos 10:9'),V('Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.','1 Corintios 13:7'),V('Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.','Colosenses 3:14')],
- hijos:[V('Y todos tus hijos serán enseñados por Jehová; y se multiplicará la paz de tus hijos.','Isaías 54:13'),V('Cree en el Señor Jesucristo, y serás salvo, tú y tu casa.','Hechos 16:31'),V('Instruye al niño en su camino, y aun cuando fuere viejo no se apartará de él.','Proverbios 22:6'),V('He aquí, herencia de Jehová son los hijos; cosa de estima el fruto del vientre.','Salmo 127:3')],
- ansiedad:[V('Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.','Salmo 34:18'),V('La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.','Juan 14:27'),V('Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.','Mateo 11:28'),V('Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.','1 Pedro 5:7')],
- duelo:[V('Él sana a los quebrantados de corazón, y venda sus heridas.','Salmo 147:3'),V('Bienaventurados los que lloran, porque ellos recibirán consolación.','Mateo 5:4'),V('Enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni habrá más llanto, ni clamor, ni dolor.','Apocalipsis 21:4')],
- puertas:[V('He aquí, he puesto delante de ti una puerta abierta, la cual nadie puede cerrar.','Apocalipsis 3:8'),V('Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.','Proverbios 3:5-6'),V('Encomienda a Jehová tu camino, y confía en él; y él hará.','Salmo 37:5')],
- general:[V('Por tanto, os digo que todo lo que pidiereis orando, creed que lo recibiréis, y os vendrá.','Marcos 11:24'),V('Y todo lo que pidiereis en oración, creyendo, lo recibiréis.','Mateo 21:22'),V('Si algo pidiereis en mi nombre, yo lo haré.','Juan 14:14'),V('Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces.','Jeremías 33:3'),V('Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.','Filipenses 4:6-7'),V('No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.','Isaías 41:10'),V('Claman los justos, y Jehová oye, y los libra de todas sus angustias.','Salmo 34:17'),V('Porque nada hay imposible para Dios.','Lucas 1:37')],
- crisis:[V('Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.','Jeremías 29:11'),V('Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.','Salmo 34:18'),V('No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré.','Isaías 41:10'),V('Yo he venido para que tengan vida, y para que la tengan en abundancia.','Juan 10:10')]
-};
-const TEMAS=[
- ['salud',/enferm|salud|cancer|operacion|operar|cirugia|hospital|dolor|doctor|medic|diagnost|sanidad|sanar|sane |tumor|tratamiento|quimio|diabetes|presion alta|accidente|recupera|embaraz/],
- ['matrimonio',/matrimonio|espos[oa]|pareja|divorci|separa|mi relacion|novi[oa]|marido|mi mujer/],
- ['hijos',/\bhij[oa]s?\b|\bnin[oa]s?\b|familia|mi casa|adolescente|bebe|niet[oa]|mi mama|mi papa|mis padres|herman[oa]/],
- ['finanzas',/dinero|deuda|finanza|renta|alquiler|pagar|\bpagos?\b|factura|economi|banco|prestamo|hipoteca/],
- ['trabajo',/trabajo|empleo|desempleo|negocio|entrevista|\bjefe\b|contrato/],
- ['ansiedad',/ansiedad|angustia|miedo|depresi|triste|me siento sol[oa]|soledad|estres|preocupa|nervios|panico|insomnio/],
- ['duelo',/fallec|murio|muerte de|perdida de|\bluto\b|partio con el senor/],
- ['puertas',/papeles|visa|tramite|examen|residencia|casa nueva|mudanza|estudios|universidad/]
-];
-const CRISIS=/quiero morir|quiero morirme|me quiero morir|quitarme la vida|suicid|matarme|me voy a matar|no quiero vivir|acabar con mi vida|no vale la pena vivir|hacerme dano|desaparecer para siempre/;
-const azar=a=>a[Math.floor(Math.random()*a.length)];
-const versoHTML=v=>`<p style="margin-top:8px">📖 <i>«${esc(v.t)}»</i><br><small>${esc(v.c)} · Reina-Valera 1960</small></p>`;
-function temasDe(txt){const t=norm(txt);return TEMAS.filter(x=>x[1].test(t)).map(x=>x[0]).slice(0,2)}
-const tel=n=>'tel:+'+n;
-function crisisHTML(){return `<p>💛 <b>No estás solo. Dios te ama, y en Él hay esperanza.</b></p>${versoHTML(azar(VERSOS.crisis))}
-<p style="margin-top:10px">📞 <b>Llama ahora a la iglesia. Queremos hablar contigo y orar por ti:</b><br><b style="font-size:18px">+44 7586 487028</b></p>
-<div class="act"><a class="btn" href="${tel(IGLESIA.whatsapp)}">📞 Llamar a la iglesia</a><a class="btn wa" href="${esc(waLink('Hola, necesito hablar con alguien de la iglesia, por favor.'))}" target="_blank" rel="noopener">${WA} WhatsApp</a></div>
-<p style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">🚨 Si sientes que estás en peligro en este momento, llama al <a href="tel:999"><b>999</b></a>.<br>También puedes hablar gratis, a cualquier hora, con <b>Samaritans</b>: <a href="tel:116123"><b>116 123</b></a>.</p>`}
-
-/* anti-spam: campo trampa + tiempo mínimo + máximo 3 envíos por hora */
 function limiteOk(){try{const now=Date.now(),a=JSON.parse(localStorage.getItem('envios')||'[]').filter(x=>now-x<3600e3);return a.length<3}catch(e){return true}}
 function marcarEnvio(){try{const now=Date.now(),a=JSON.parse(localStorage.getItem('envios')||'[]').filter(x=>now-x<3600e3);a.push(now);localStorage.setItem('envios',JSON.stringify(a))}catch(e){}}
+const DEST={Iglesia:'Iglesia',Pastor:'Pastor',Junta:'Junta directiva',Conocer:'Conocer a Jesús'};
 async function enviarForm(p){
- if(document.getElementById('hp').checked)return true;          // robot: se descarta en silencio
- if(Date.now()-(p.t0||0)<3000)return true;                        // demasiado rápido: robot
+ if($('hp').checked)return true;                 // robot: se descarta en silencio
+ if(Date.now()-(p.t0||0)<3000)return true;        // demasiado rápido: robot
  const ora=p.tipo==='oracion';
- const asunto=(p.urgente?'⚠️ URGENTE: ':'')+(ora?'🙏 Petición de oración':'✉️ Mensaje para la iglesia'+(p.destino&&p.destino!=='Iglesia'?' ('+p.destino+')':''))+' · '+(p.nombre||'Anónimo');
+ const asunto=(p.urgente?'⚠️ URGENTE: ':'')+(ora?'🙏 Petición de oración':'✉️ Mensaje para la iglesia'+(p.destino&&p.destino!=='Iglesia'?' ('+DEST[p.destino]+')':''))+' · '+(p.nombre||'Anónimo')+(p.lang==='en'?' [EN]':'');
  const datos={access_key:IGLESIA.web3forms,subject:asunto,from_name:'Asistente Iglesia Jesucristo es el Camino',botcheck:false,
-  'Tipo':ora?'Petición de oración':'Mensaje de contacto','Para':p.destino||(ora?'Oración':'Iglesia'),'Nombre':p.nombre||'Anónimo',
+  'Tipo':ora?'Petición de oración':'Mensaje de contacto','Para':DEST[p.destino]||(ora?'Oración':'Iglesia'),'Nombre':p.nombre||'Anónimo',
   'Mensaje':p.texto,'Privada':ora?(p.priv?'Sí, solo para el pastor':'No, la iglesia puede orar'):'—','Contacto':p.contacto||'No dejó contacto',
-  'Temas':(p.temas||[]).join(', ')||'—','Urgente':p.urgente?'SÍ — mencionó hacerse daño o no querer vivir':'No','Enviado':new Date().toLocaleString('es-GB')};
+  'Temas':(p.temas||[]).join(', ')||'—','Urgente':p.urgente?'SÍ — mencionó hacerse daño o no querer vivir':'No','Idioma':p.lang==='en'?'Inglés':'Español','Enviado':new Date().toLocaleString('es-GB')};
  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(datos)});
  const j=await r.json().catch(()=>({}));
  if(!r.ok||!j.success)throw new Error(j.message||'error');
  marcarEnvio();return true;
 }
-const altWA=txt=>`<div class="act" style="margin-top:8px"><small style="width:100%">¿Tienes WhatsApp instalado? También puedes:</small><a class="btn wa" style="min-height:38px;font-size:14px" href="${esc(waLink(txt))}" target="_blank" rel="noopener">${WA} Enviarlo por WhatsApp</a></div>`;
+const altWA=txt=>`<div class="act" style="margin-top:8px"><small style="width:100%">${L('¿Tienes WhatsApp instalado? También puedes:','Do you have WhatsApp installed? You can also:')}</small><a class="btn wa" style="min-height:38px;font-size:14px" href="${esc(waLink(txt))}" target="_blank" rel="noopener">${WA} ${L('Enviarlo por WhatsApp','Send it by WhatsApp')}</a></div>`;
+function iniciarOracion(){
+ espera='oracion_texto';pet={tipo:'oracion',t0:Date.now(),lang};
+ return {html:`<span class="step">${L('Paso 1 de 4','Step 1 of 4')}</span><p>${L('Con gusto oramos por ti. 🙏','We will gladly pray for you. 🙏')}</p><p>${L('Escribe aquí tu <b>petición de oración</b>: por qué o por quién quieres que oremos.','Write your <b>prayer request</b> here: what or who you would like us to pray for.')}</p><small>${L('Nosotros la recibimos directamente. Si cambias de idea, toca ← Volver atrás o Menú.','We receive it directly. If you change your mind, tap ← Go back or Menu.')}</small>${altWA(L('🙏 Hola, quisiera pedir oración por: ','🙏 Hello, I would like to ask for prayer for: '))}`};
+}
 function iniciarContacto(destino){
- espera='msg_texto';pet={tipo:'contacto',destino,t0:Date.now()};
- const tit=destino==='Junta directiva'?'Escribe tu mensaje para la <b>junta directiva</b>.':destino==='Conocer a Jesús'?'Cuéntanos un poco de ti y alguien de la iglesia se pondrá en contacto contigo.':'Escribe tu mensaje para la iglesia.';
- return {html:`<span class="step">Paso 1 de 3</span><p>✉️ ${tit}</p><p><small>Escríbelo aquí mismo; nosotros lo recibimos directamente.</small></p>${altWA(destino==='Conocer a Jesús'?'Hola, quiero conocer a Jesús y saber más sobre la salvación.':'Hola, quisiera comunicarme con '+(destino==='Junta directiva'?'la junta directiva':'la iglesia')+'.')}`};
+ espera='msg_texto';pet={tipo:'contacto',destino,t0:Date.now(),lang};
+ const tit={Pastor:L('Escribe tu mensaje para el <b>pastor Gregorio Rosales</b>. Cuéntale lo que quieras: él estará feliz de escucharte.','Write your message for <b>Pastor Gregorio Rosales</b>. Tell him whatever you like: he will be happy to listen to you.'),
+  Junta:L('Escribe tu mensaje para la <b>junta directiva</b>.','Write your message for the <b>board of trustees</b>.'),
+  Conocer:L('🎉 ¡Qué alegría! Cuéntanos tu decisión o lo que quieras preguntar, y alguien de la iglesia te acompañará en este paso.','🎉 What joy! Tell us about your decision or anything you would like to ask, and someone from the church will walk with you in this step.'),
+  Iglesia:L('Escribe tu mensaje para la iglesia.','Write your message for the church.')}[destino];
+ const wa={Pastor:L('Hola, quisiera hablar con el pastor Gregorio Rosales.','Hello, I would like to talk to Pastor Gregorio Rosales.'),Junta:L('Hola, quisiera comunicarme con la junta directiva.','Hello, I would like to contact the board of trustees.'),Conocer:L('Hola, quiero conocer a Jesús y saber más sobre la salvación.','Hello, I want to know Jesus and learn more about salvation.'),Iglesia:L('Hola, quisiera comunicarme con la iglesia.','Hello, I would like to contact the church.')}[destino];
+ return {html:`<span class="step">${L('Paso 1 de 3','Step 1 of 3')}</span><p>✉️ ${tit}</p><p><small>${L('Escríbelo aquí mismo; nosotros lo recibimos directamente.','Write it right here; we receive it directly.')}</small></p>${altWA(wa)}`};
 }
 async function finalizar(){
  const p=pet;espera=null;
- if(!limiteOk())return {html:`<p>Ya recibimos varios mensajes tuyos hace poco. 🙏 Por favor espera un rato antes de enviar otro.</p>${altWA((p.tipo==='oracion'?'Petición de oración: ':'')+p.texto)}`,chips:CH_INI};
+ if(!limiteOk())return {html:`<p>${L('Ya recibimos varios mensajes tuyos hace poco. 🙏 Por favor espera un rato antes de enviar otro.','We have already received several messages from you recently. 🙏 Please wait a little before sending another one.')}</p>${altWA(p.texto)}`,chips:INI()};
  try{await enviarForm(p)}catch(err){
-  return {html:`<p>😕 No pudimos enviar tu mensaje en este momento. Inténtalo de nuevo en un rato.</p>${altWA((p.tipo==='oracion'?'🙏 Petición de oración\n':'')+'Nombre: '+(p.nombre||'Anónimo')+'\n\n'+p.texto)}`,chips:CH_INI}}
- const nom=p.nombre&&p.nombre!=='Anónimo'?', '+esc(p.nombre):'';
- if(p.tipo!=='oracion')return {html:`<p>✅ <b>Recibimos tu mensaje${nom}.</b></p><p>${p.contacto?'Pronto alguien de la iglesia se pondrá en contacto contigo.':'Gracias por escribirnos. Dios te bendiga.'}</p>${versoHTML(azar(p.destino==='Conocer a Jesús'?[V('Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.','Romanos 10:9'),V('Yo soy el camino, y la verdad, y la vida; nadie viene al Padre, sino por mí.','Juan 14:6')]:VERSOS.general))}`,chips:CH_INI};
+  return {html:`<p>😕 ${L('No pudimos enviar tu mensaje en este momento. Inténtalo de nuevo en un rato.','We could not send your message right now. Please try again in a little while.')}</p>${altWA((p.tipo==='oracion'?L('🙏 Petición de oración','🙏 Prayer request')+'\n':'')+(p.nombre||'')+'\n\n'+p.texto)}`,chips:INI()}}
+ const anon=/^(anonimo|anonymous)$/.test(norm(p.nombre||''));
+ const nom=p.nombre&&!anon?', '+esc(p.nombre):'';
+ if(p.tipo!=='oracion')return {html:`<p>✅ <b>${L('Recibimos tu mensaje','We received your message')}${nom}.</b></p><p>${p.contacto?L('Pronto alguien de la iglesia se pondrá en contacto contigo.','Someone from the church will contact you soon.'):L('Gracias por escribirnos. Dios te bendiga.','Thank you for writing to us. God bless you.')}</p>${versoHTML(azar(p.destino==='Conocer'?VERSOS.conocer:VERSOS.general))}`,chips:INI()};
  const temas=p.temas&&p.temas.length?p.temas:['general'];
- return {html:`<p>✅ <b>Recibimos tu petición${nom}.</b></p><p>Estaremos orando por ti. Confía: Jesús ya pagó el precio en la cruz, Él escucha tu clamor, y tu milagro está en Sus manos. 🙏</p>${temas.map(k=>versoHTML(azar(VERSOS[k]))).join('')}${p.urgente?`<div style="margin-top:12px">${crisisHTML()}</div>`:''}`,chips:CH_INI};
+ return {html:`<p>✅ <b>${L('Recibimos tu petición','We received your request')}${nom}.</b></p><p>${L('Estaremos orando por ti. Confía: Jesús ya pagó el precio en la cruz, Él escucha tu clamor, y tu milagro está en Sus manos. 🙏','We will be praying for you. Trust: Jesus already paid the price on the cross, He hears your cry, and your miracle is in His hands. 🙏')}</p>${temas.map(k=>versoHTML(azar(VERSOS[k]))).join('')}${p.urgente?`<div style="margin-top:12px">${crisisHTML()}</div>`:''}`,chips:INI()};
 }
+
+/* =========================================================
+   RESPUESTAS
+   ========================================================= */
+function bienvenida(){return {html:`<p>${L('¡Hola! Bienvenido a la <b>Iglesia Latina Jesucristo es el Camino</b>. Dios te bendiga. 🙏','Hello! Welcome to <b>Iglesia Latina Jesucristo es el Camino</b> (Jesus Christ is the Way). God bless you. 🙏')}</p><p>${L('Soy el asistente virtual de la iglesia. Elige una opción del menú o escríbeme tu pregunta:','I am the church’s virtual assistant. Choose an option from the menu or type your question:')}</p>${menuHTML()}`,chips:[],home:true}}
+function menu(){espera=null;return {html:`<p>${L('Este es el <b>menú principal</b>. ¿En qué te ayudo?','This is the <b>main menu</b>. How can I help you?')}</p>${menuHTML()}`,chips:[],home:true}}
+function horarios(){return {html:`<p>⛪ <b>${L('Servicios en la iglesia','Church services')}</b>, ${L('cada semana:','every week:')}</p><div class="ev">${IGLESIA.cultos.map(c=>`<div class="it"><span class="h">${nomDia(c.dia)}</span><div>${esc(c[lang])}<small>${h12(c.ini)} – ${h12(c.fin)}</small></div></div>`).join('')}</div><p style="margin-top:8px">📍 ${esc(IGLESIA.direccion)}</p><div class="act"><a class="btn" href="${esc(IGLESIA.mapa)}" target="_blank" rel="noopener">${L('Abrir en Google Maps','Open in Google Maps')}</a></div>`,chips:[O('eventos'),O('direccion'),O('oracion')]}}
+function lugar(){return {html:`<p>${L('Nos reunimos en:','We meet at:')}</p><p>📍 <b>${esc(IGLESIA.direccion)}</b></p><div class="act"><a class="btn" href="${esc(IGLESIA.mapa)}" target="_blank" rel="noopener">${L('Abrir en Google Maps','Open in Google Maps')}</a></div>`,chips:[O('servicios'),O('eventos')]}}
+function donaciones(){espera='ofrenda_donde';return {html:`<p>💛 ${L('Aquí puedes enviar tus <b>donaciones, ofrendas, diezmos</b> o tu <b>apoyo a la obra</b>.','Here you can send your <b>donations, offerings, tithes</b> or your <b>support for the work</b>.')}</p><p>${L('Gracias por tu corazón generoso: tu aporte ayuda a que el mensaje de Jesucristo siga llegando a más familias.','Thank you for your generous heart: your gift helps the message of Jesus Christ keep reaching more families.')}</p><p>${L('¿Desde dónde quieres enviarlo?','Where are you sending it from?')}</p>`,chips:[O('don_uk'),O('don_ext')]}}
+function ofrenda(tipo){espera=null;const ex=tipo==='exterior';return {html:`<p>${L('Para enviar tu <b>donación, ofrenda o diezmo</b>','To send your <b>donation, offering or tithe</b>')} ${ex?L('<b>desde el exterior</b> (transferencia internacional):','<b>from abroad</b> (international transfer):'):L('<b>desde Reino Unido</b> (transferencia local):','<b>from the UK</b> (local bank transfer):')}</p>${IGLESIA.banco[tipo].map(f=>`<div class="fld"><div><small>${esc(L(f[0],f[1]))}</small><b>${esc(f[2])}</b></div><button class="cp" data-copy="${esc(f[2])}">${L('Copiar','Copy')}</button></div>`).join('')}<p style="margin-top:10px">🙏 ${L('Dios bendiga tu generosidad. Toca <b>Copiar</b> en cada dato y pégalo en la app de tu banco.','God bless your generosity. Tap <b>Copy</b> on each detail and paste it into your banking app.')}</p>${versoHTML(DAR)}`,chips:[O(ex?'don_uk':'don_ext'),O('redes'),O('oracion')]}}
+function redes(){const R=IGLESIA.redes,Ls=[['WhatsApp','https://wa.me/'+IGLESIA.whatsapp],['Instagram',R.instagram],['YouTube',R.youtube],['Facebook',R.facebook]];return {html:`<p>${L('Estas son nuestras redes. Toca la que quieras:','These are our social media pages. Tap the one you want:')}</p><div class="soc">${Ls.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${ICO[l[0]]}${l[0]}</a>`).join('')}</div><p style="margin-top:8px"><small>WhatsApp: +44 7586 487028</small></p>`,chips:[O('servicios'),O('eventos')]}}
+function pastor(){const P=IGLESIA.pastor;return {html:`<div class="pc"><span class="av">${ini(P.nombre)}</span><div><b>${esc(P.nombre)}</b><br><small>${esc(P[lang])}</small></div></div><p style="margin-top:10px">${L(`El pastor <b>${esc(P.nombre)}</b> es el fundador de la iglesia y su guía espiritual.`,`Pastor <b>${esc(P.nombre)}</b> is the founder of the church and its spiritual guide.`)}</p><p>${L('Para cualquier consulta, puedes dirigirte a la junta directiva.','For any question, you can contact the board of trustees.')}</p>`,chips:[O('hablar_pastor'),O('lideres'),O('oracion')]}}
+function lideres(){const P=IGLESIA.pastor,J=IGLESIA.junta;return {html:`<p>${L('Así está organizada la iglesia:','This is how the church is organised:')}</p><div class="org"><div class="pc"><span class="av">${ini(P.nombre)}</span><div><b>${esc(P.nombre)}</b><br><small>${esc(P[lang])}</small></div></div><div class="stem"></div><div class="mem">${J.miembros.map(m=>`<div class="mc"><span class="av">${ini(m)}</span><span>${esc(m)}<small>Trustee</small></span></div>`).join('')}</div></div><p style="margin-top:10px"><b>${esc(J[lang])}</b>: ${L('toda consulta de los hermanos se dirige a la junta, que en lo espiritual está sujeta al pastor.','all questions from members go to the board of trustees, which is spiritually under the pastor’s authority.')}</p>`,chips:[O('junta'),O('hablar_pastor'),O('pastor')]}}
+function mision(){return {html:`<p><b>${L('Nuestra misión','Our mission')}</b><br>${esc(IGLESIA.mision[lang])}</p><p><b>${L('Nuestra visión','Our vision')}</b><br>${esc(IGLESIA.vision[lang])}</p>`,chips:INI()}}
+function noEntendi(){return {html:`<p>${L('No estoy seguro de haber entendido. 🙂 Elige una opción del menú:','I am not sure I understood. 🙂 Choose an option from the menu:')}</p>${menuHTML()}`,chips:[],home:true}}
+
 let espera=null,pet={};
-const CH_INI=['Eventos especiales','Servicios en la iglesia','Pedir oración','Dar ofrenda','Redes sociales','¿Quién es el pastor?','Líderes de la iglesia'];
-async function responder(texto){
+/* comando (de un botón) → respuesta */
+async function porComando(cmd){
+ if(cmd.startsWith('mes:')){const [y,m]=cmd.slice(4).split('-').map(Number);return await respEventos(rangoMes(y,m))}
+ if(cmd.startsWith('paso:'))return caminoPaso(+cmd.slice(5));
+ switch(cmd){
+  case 'servicios':return horarios();
+  case 'direccion':return lugar();
+  case 'eventos':{const h=hoy();return await respEventos(rangoMes(h.getFullYear(),h.getMonth()))}
+  case 'otromes':return otroMes();
+  case 'conocer':case 'camino0':return caminoPaso(0,true);
+  case 'oracion':return iniciarOracion();
+  case 'lideres':return lideres();
+  case 'pastor':return pastor();
+  case 'contacto':return iniciarContacto('Iglesia');
+  case 'hablar_pastor':return iniciarContacto('Pastor');
+  case 'junta':return iniciarContacto('Junta');
+  case 'aceptar':return iniciarContacto('Conocer');
+  case 'donaciones':return donaciones();
+  case 'don_uk':return ofrenda('uk');
+  case 'don_ext':return ofrenda('exterior');
+  case 'redes':return redes();
+ }
+ return null;
+}
+/* ¿parece inglés? */
+const EN_RX=/\b(the|what|when|where|how|is|are|do|does|can|i|you|my|me|please|hello|hi|hey|thanks|thank|service|services|church|pray|prayer|events?|donate|donation|give|tithe|offering|address|time|times|week|month|today|tomorrow|pastor|leaders?|social)\b/g;
+const ES_RX=/\b(el|la|los|las|que|de|en|por|para|una|uno|como|donde|cuando|hola|gracias|quiero|iglesia|oracion|servicio|eventos?|semana|mes|hoy|ofrenda|diezmo|direccion)\b/g;
+const pareceIngles=t=>((t.match(EN_RX)||[]).length>=1)&&((t.match(ES_RX)||[]).length===0);
+async function responder(texto,cmd){
  const t=norm(texto);
- // flujos en curso
  // emergencia: si alguien menciona hacerse daño, se atiende primero
- if(CRISIS.test(t)){
+ if(!cmd&&CRISIS.test(t)){
   if(espera==='oracion_texto'||espera==='msg_texto'){pet.texto=texto;pet.urgente=true;pet.temas=temasDe(texto);espera=pet.tipo==='oracion'?'oracion_nombre':'msg_nombre';
-   return {html:crisisHTML()+`<p style="margin-top:12px">Tu mensaje también le llegará al pastor de inmediato. ${pet.tipo==='oracion'?'<span class="step">Paso 2 de 4</span>':'<span class="step">Paso 2 de 3</span>'}<br>¿Cuál es tu nombre?</p>`,chips:['Anónimo']}}
-  return {html:crisisHTML(),chips:['Pedir oración','Contactar a la iglesia']};
+   return {html:crisisHTML()+`<p style="margin-top:12px">${L('Tu mensaje también le llegará al pastor de inmediato.','Your message will also reach the pastor straight away.')} <span class="step">${pet.tipo==='oracion'?L('Paso 2 de 4','Step 2 of 4'):L('Paso 2 de 3','Step 2 of 3')}</span><br>${L('¿Cuál es tu nombre?','What is your name?')}</p>`,chips:[O('anon')]}}
+  return {html:crisisHTML(),chips:[O('oracion'),O('contacto')]};
  }
  // --- petición de oración: texto → nombre → privada → contacto → enviar
- if(espera==='oracion_texto'){pet.texto=texto;pet.temas=temasDe(texto);espera='oracion_nombre';return {html:'<span class="step">Paso 2 de 4</span><p>Gracias por confiar en nosotros. ¿Cuál es tu nombre?</p><small>Si prefieres no decirlo, toca "Anónimo".</small>',chips:['Anónimo']}}
- if(espera==='oracion_nombre'){pet.nombre=/^anonim/.test(t)?'Anónimo':texto;espera='oracion_priv';return {html:'<span class="step">Paso 3 de 4</span><p>¿Quieres que tu petición sea <b>privada</b> (solo para el pastor) o que la iglesia ore contigo?</p>',chips:['Privada, solo el pastor','Que la iglesia ore']}}
- if(espera==='oracion_priv'){pet.priv=/priv|pastor|solo/.test(t);espera='oracion_contacto';return {html:'<span class="step">Paso 4 de 4</span><p>¿Quieres que te contactemos? Escribe tu <b>teléfono o correo</b>.</p><small>Es opcional. Si no, toca "No, gracias".</small>',chips:['No, gracias']}}
- if(espera==='oracion_contacto'){pet.contacto=/^no\b|no gracias|^saltar/.test(t)?'':texto;return await finalizar()}
+ if(espera==='oracion_texto'&&!cmd){pet.texto=texto;pet.temas=temasDe(texto);espera='oracion_nombre';return {html:`<span class="step">${L('Paso 2 de 4','Step 2 of 4')}</span><p>${L('Gracias por confiar en nosotros. ¿Cuál es tu nombre?','Thank you for trusting us. What is your name?')}</p><small>${L('Si prefieres no decirlo, toca "Anónimo".','If you prefer not to say, tap "Anonymous".')}</small>`,chips:[O('anon')]}}
+ if(espera==='oracion_nombre'&&(!cmd||cmd==='anon')){pet.nombre=cmd==='anon'?L('Anónimo','Anonymous'):texto;espera='oracion_priv';return {html:`<span class="step">${L('Paso 3 de 4','Step 3 of 4')}</span><p>${L('¿Quieres que tu petición sea <b>privada</b> (solo para el pastor) o que la iglesia ore contigo?','Would you like your request to be <b>private</b> (pastor only) or may the church pray with you?')}</p>`,chips:[O('priv_si'),O('priv_no')]}}
+ if(espera==='oracion_priv'&&(!cmd||cmd==='priv_si'||cmd==='priv_no')){pet.priv=cmd?cmd==='priv_si':/priv|pastor|solo|only/.test(t);espera='oracion_contacto';return {html:`<span class="step">${L('Paso 4 de 4','Step 4 of 4')}</span><p>${L('¿Quieres que te contactemos? Escribe tu <b>teléfono o correo</b>.','Would you like us to contact you? Type your <b>phone number or email</b>.')}</p><small>${L('Es opcional. Si no, toca "No, gracias".','It is optional. If not, tap "No, thanks".')}</small>`,chips:[O('no_contacto')]}}
+ if(espera==='oracion_contacto'&&(!cmd||cmd==='no_contacto')){pet.contacto=cmd==='no_contacto'||/^no\b|no gracias|no thanks/.test(t)?'':texto;return await finalizar()}
  // --- mensaje de contacto: texto → nombre → contacto → enviar
- if(espera==='msg_texto'){pet.texto=texto;espera='msg_nombre';return {html:'<span class="step">Paso 2 de 3</span><p>¿Cuál es tu nombre?</p>',chips:['Anónimo']}}
- if(espera==='msg_nombre'){pet.nombre=/^anonim/.test(t)?'Anónimo':texto;espera='msg_contacto';return {html:'<span class="step">Paso 3 de 3</span><p>¿Cómo te contactamos para responderte? Escribe tu <b>teléfono o correo</b>.</p><small>Si no quieres dejarlo, toca "No, gracias".</small>',chips:['No, gracias']}}
- if(espera==='msg_contacto'){pet.contacto=/^no\b|no gracias|^saltar/.test(t)?'':texto;return await finalizar()}
- if(espera==='evento_cuando'){const r=rango(t);if(r){espera=null;return await respEventos(r)}}
- if(espera==='ofrenda_donde'){if(/exterior|extranjero|fuera|internacional|otro pais|iban|swift/.test(t)){espera=null;return ofrenda('exterior')}if(/uk|reino unido|local|aqui|inglaterra|sort/.test(t)){espera=null;return ofrenda('uk')}}
-
- if(/^(otro mes|elegir (un |otro )?mes|ver otro mes)$/.test(t))return otroMes();
- if(/^(hola|buenas|buenos|saludos|hey|bendiciones|dios le bendiga|dios te bendiga)/.test(t))return bienvenida();
- if(/gracias|amen|bendecido|excelente|perfecto/.test(t)&&t.length<40)return {html:'<p>¡Amén! Para eso estamos. Dios te bendiga. ¿Te ayudo con algo más?</p>',chips:CH_INI};
- if(/^(contactar|contacto|escribir|enviar un mensaje|mensaje para|escribir a la iglesia|contactar a la iglesia)/.test(t))return iniciarContacto('Iglesia');
- if(/escribir a la junta|mensaje a la junta/.test(t))return iniciarContacto('Junta directiva');
- if(/^quiero hablar con alguien/.test(t))return iniciarContacto('Conocer a Jesús');
- if(/\b(oracion|oraciones|orar|oren|ore por|oremos|orando|peticion|intercesion)/.test(t)){espera='oracion_texto';pet={tipo:'oracion',t0:Date.now()};return {html:`<span class="step">Paso 1 de 4</span><p>Con gusto oramos por ti. 🙏</p><p>Escribe aquí tu <b>petición de oración</b>: por qué o por quién quieres que oremos.</p><small>Nosotros la recibimos directamente. Si cambias de idea, toca ← Atrás o Menú.</small>${altWA('🙏 Hola, quisiera pedir oración por: ')}`}}
- if(/ofrend|diezm|donac|donar|dona |apoyar|apoyo|transferencia|cuenta banc|sort code|iban|ofrecer/.test(t)){
-  if(/exterior|extranjero|fuera|internacional|otro pais|iban|swift/.test(t))return ofrenda('exterior');
-  if(/uk|reino unido|local|inglaterra|sort/.test(t))return ofrenda('uk');
-  espera='ofrenda_donde';return {html:'<p>Gracias por apoyar la obra. ¿Desde dónde quieres enviar tu ofrenda, diezmo o donación?</p>',chips:['Desde Reino Unido','Desde el exterior']}}
- if(/redes|facebook|instagram|youtube|whatsapp|telefono|numero/.test(t))return redes();
- if(/pastor/.test(t)&&!/lider|junta|trustee/.test(t))return pastor();
- if(/lider|trustee|junta|directiva|con quien|quien(es)? (dirige|manda|esta a cargo)|organizacion/.test(t))return lideres();
- if(/mision|vision|que creen|quienes son/.test(t))return {html:`<p><b>Nuestra misión</b><br>${esc(IGLESIA.mision)}</p><p><b>Nuestra visión</b><br>${esc(IGLESIA.vision)}</p>`,chips:CH_INI};
- if(/salva|aceptar a jesus|conocer a (dios|jesus)|quiero a jesus|convertir/.test(t))return {html:'<p>¡Qué alegría que quieras conocer a Jesús!</p><p>Creemos que la salvación es un regalo de Dios: Jesús vino, enviado por el Padre, a dar su vida para perdonar nuestros pecados. No vino a condenarte, sino a salvarte.</p><p><small>«Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.» Romanos 10:9</small></p><div class="act"><button class="btn" data-say="Quiero hablar con alguien">✉️ Quiero hablar con alguien</button></div>',chips:['Servicios en la iglesia','Pedir oración']};
- if(/direcc|donde (esta|queda|es)|ubicac|como llego|mapa|lugar/.test(t))return lugar();
- if(/horari|culto|servicio|reunion|reunen|a que hora|misa|escuela biblica|ninos/.test(t)&&!/evento|especial|convivio|salida/.test(t))return horarios();
+ if(espera==='msg_texto'&&!cmd){pet.texto=texto;espera='msg_nombre';return {html:`<span class="step">${L('Paso 2 de 3','Step 2 of 3')}</span><p>${L('¿Cuál es tu nombre?','What is your name?')}</p>`,chips:[O('anon')]}}
+ if(espera==='msg_nombre'&&(!cmd||cmd==='anon')){pet.nombre=cmd==='anon'?L('Anónimo','Anonymous'):texto;espera='msg_contacto';return {html:`<span class="step">${L('Paso 3 de 3','Step 3 of 3')}</span><p>${L('¿Cómo te contactamos para responderte? Escribe tu <b>teléfono o correo</b>.','How can we contact you to reply? Type your <b>phone number or email</b>.')}</p><small>${L('Si no quieres dejarlo, toca "No, gracias".','If you would rather not, tap "No, thanks".')}</small>`,chips:[O('no_contacto')]}}
+ if(espera==='msg_contacto'&&(!cmd||cmd==='no_contacto')){pet.contacto=cmd==='no_contacto'||/^no\b|no gracias|no thanks/.test(t)?'':texto;return await finalizar()}
+ // --- donaciones: ¿desde dónde?
+ if(espera==='ofrenda_donde'&&!cmd){if(/exterior|extranjero|fuera|internacional|otro pais|iban|swift|abroad|overseas|international/.test(t))return ofrenda('exterior');if(/\buk\b|reino unido|local|aqui|inglaterra|sort|england|britain|here/.test(t))return ofrenda('uk')}
+ // --- botones
+ if(cmd){espera=null;pet={};const r=await porComando(cmd);if(r)return r}
+ // --- texto escrito
+ if(lang==='es'&&pareceIngles(t))return {html:`<p>🇬🇧 It looks like you are writing in English. Would you like to continue in English?</p><p><small>Parece que escribes en inglés. ¿Quieres continuar en inglés?</small></p>`,chips:[O('lang_en'),O('lang_es')]};
+ if(/^(hola|buenas|buenos|saludos|hey|bendiciones|dios le bendiga|dios te bendiga|hi|hello|good (morning|afternoon|evening))\b/.test(t))return bienvenida();
+ if(/gracias|amen|bendecido|excelente|perfecto|thank|great|perfect/.test(t)&&t.length<40)return {html:`<p>${L('¡Amén! Para eso estamos. Dios te bendiga. ¿Te ayudo con algo más?','Amen! That is what we are here for. God bless you. Can I help you with anything else?')}</p>`,chips:INI()};
+ if(/escribir a la junta|mensaje a la junta|write to the (board|trustees)/.test(t))return iniciarContacto('Junta');
+ if(/hablar con el pastor|hablar con alguien|contactar al pastor|escribir al pastor|talk to (the )?pastor|speak (to|with) (the )?pastor|talk to someone/.test(t))return iniciarContacto('Pastor');
+ if(/^(contactar|contacto|escribir|enviar un mensaje|mensaje para|contact|send a message|write to)/.test(t))return iniciarContacto('Iglesia');
+ if(/\b(oracion|oraciones|orar|oren|ore por|oremos|orando|peticion|intercesion|pray|prayer|prayers)/.test(t))return iniciarOracion();
+ if(/ofrend|diezm|donac|donar|dona |apoyar|apoyo|transferencia|cuenta banc|sort code|iban|donat|\bgive\b|giving|offering|tithe|bank transfer|support the/.test(t)){
+  if(/exterior|extranjero|internacional|iban|swift|abroad|overseas|international/.test(t))return ofrenda('exterior');
+  if(/\buk\b|reino unido|inglaterra|sort|england/.test(t))return ofrenda('uk');
+  return donaciones()}
+ if(/redes|facebook|instagram|youtube|whatsapp|telefono|numero|social|phone/.test(t))return redes();
+ if(/pastor/.test(t)&&!/lider|junta|trustee|leader|board/.test(t))return pastor();
+ if(/lider|trustee|junta|directiva|con quien|quien(es)? (dirige|manda|esta a cargo)|organizacion|leader|board|who runs|in charge/.test(t))return lideres();
+ if(/mision|vision|que creen|quienes son|mission|what do you believe|who are you/.test(t))return mision();
+ if(/aceptar a jesus|quiero a jesus|recibir a jesus|accept jesus|receive jesus/.test(t))return iniciarContacto('Conocer');
+ if(/salva|conocer a (dios|jesus)|convertir|el evangelio|salvation|saved|know (jesus|god)|gospel|become a christian/.test(t))return caminoPaso(0,true);
+ if(/direcc|donde (esta|queda|es)|ubicac|como llego|mapa|lugar|address|where is|location|directions|how do i get|\bmap\b/.test(t))return lugar();
+ if(/horari|culto|servicio|reunion|reunen|a que hora|misa|escuela biblica|ninos|service|worship|what time|meeting|sunday school|bible school/.test(t)&&!/evento|especial|convivio|salida|event|special|outing/.test(t))return horarios();
  const r=rango(t);
- if(/evento|actividad|agenda|calendario|que hay|programa|planes|especial|convivio|salida|dinamica|retiro|campamento|paseo/.test(t)||r){
+ if(/evento|actividad|agenda|calendario|que hay|programa|planes|especial|convivio|salida|dinamica|retiro|campamento|paseo|event|activit|calendar|what'?s on|programme|social|outing|retreat|trip/.test(t)||r){
   if(r)return await respEventos(r);
-  const h=hoy();return await respEventos([h,new Date(h.getFullYear(),h.getMonth()+1,0),MESES[h.getMonth()]+' '+h.getFullYear()]);
+  const h=hoy();return await respEventos(rangoMes(h.getFullYear(),h.getMonth()));
  }
- return {html:'<p>No estoy seguro de haber entendido. 🙂 Puedo ayudarte con:</p><p>• Servicios en la iglesia (viernes, sábado y domingo) y dirección<br>• Eventos especiales (de una semana, un mes o una fecha)<br>• Pedir oración y enviar mensajes a la iglesia<br>• Ofrendas desde Reino Unido o el exterior<br>• Redes sociales<br>• El pastor y los líderes</p>',chips:CH_INI};
+ return noEntendi();
 }
-const SERV_TXT='<p style="margin-top:10px"><small>⛪ <b style="color:var(--gold)">Servicios en la iglesia</b> (cada semana): viernes Oración 7 pm · sábado Alabanza y Predicación 6 pm · domingo Alabanza y Predicación 10 am.</small></p>';
-const Mes=i=>MESES[i].charAt(0).toUpperCase()+MESES[i].slice(1);
-function siguientes(desde,n){const out=[];for(let k=1;k<=n;k++){const d=new Date(desde.getFullYear(),desde.getMonth()+k,1);out.push(Mes(d.getMonth())+' '+d.getFullYear())}return out}
-function otroMes(){const h=hoy();const lista=[Mes(h.getMonth())+' '+h.getFullYear(),...siguientes(h,11)];
- return {html:`<p>📅 ¿De qué mes quieres ver los <b>eventos especiales</b>?</p><div class="menu">${lista.map(m=>`<button data-say="${esc(m)}"><i>📅</i><span>${esc(m)}</span></button>`).join('')}</div>`,chips:['Servicios en la iglesia']}}
-async function respEventos([a,b,etq]){
- const r=await eventos(a,b);
- const sig=siguientes(a,1)[0];
- const ch=[sig,'Otro mes','Servicios en la iglesia'];
- const pregunta=`<p style="margin-top:10px">¿Quieres ver los eventos de <b>${esc(sig)}</b> o de otro mes?</p>`;
- const titulo=etq.charAt(0).toUpperCase()+etq.slice(1);
- if(r.error)return {html:'<p>No pude conectarme al calendario de eventos en este momento. 😕 Intenta de nuevo en un rato.</p>'+SERV_TXT,chips:ch};
- if(!r.lista.length)return {html:`<p>🎉 <b>Eventos especiales · ${esc(titulo)}</b></p><p>No hay eventos especiales programados para estas fechas. Cuando la iglesia tenga un convivio, una salida o una actividad, aparecerá aquí.</p>${pregunta}${SERV_TXT}`,chips:ch};
- return {html:`<p>🎉 <b>Eventos especiales · ${esc(titulo)}</b></p>${listaHTML(r.lista)}${r.ejemplo?'<p style="margin-top:6px"><small>Eventos de ejemplo.</small></p>':''}${pregunta}${SERV_TXT}`,chips:ch};
-}
-const MENU=[['⛪','Servicios en la iglesia','Servicios en la iglesia','Viernes, sábado y domingo'],['🎉','Eventos especiales','Eventos especiales','Convivios, salidas y actividades'],['🙏','Pedir oración','Pedir oración','Te acompañamos en oración'],['✉️','Contactar a la iglesia','Contactar a la iglesia','Envíanos un mensaje'],['💛','Ofrenda y diezmo','Dar ofrenda','Desde Reino Unido o el exterior'],['📱','Redes sociales','Redes sociales','WhatsApp, Instagram, YouTube, Facebook'],['👥','Pastor y líderes','Líderes de la iglesia','Con quién hablar'],['📍','Dirección','Dirección','Cómo llegar a la iglesia'],['✝️','Conocer a Jesús','Quiero conocer a Jesús','Da el primer paso']];
-const menuHTML=()=>`<div class="menu">${MENU.map(m=>`<button data-say="${esc(m[2])}"><i>${m[0]}</i><span>${esc(m[1])}<small>${esc(m[3])}</small></span></button>`).join('')}</div>`;
-function bienvenida(){return {html:'<p>¡Hola! Bienvenido a la <b>Iglesia Latina Jesucristo es el Camino</b>. Dios te bendiga. 🙏</p><p>Soy el asistente virtual de la iglesia. Elige una opción del menú o escríbeme tu pregunta:</p>'+menuHTML(),chips:[],home:true}}
-function menu(){espera=null;return {html:'<p>Este es el <b>menú principal</b>. ¿En qué te ayudo?</p>'+menuHTML(),chips:[],home:true}}
-function horarios(){return {html:`<p>⛪ <b>Servicios en la iglesia</b>, cada semana:</p><div class="ev">${IGLESIA.cultos.map(c=>`<div class="it"><span class="h">${DIAS[c.dia].replace('miercoles','miércoles').replace('sabado','sábado').replace(/^./,x=>x.toUpperCase())}</span><div>${esc(c.nombre)}<small>${h12(c.ini)} – ${h12(c.fin)}</small></div></div>`).join('')}</div><p style="margin-top:8px">📍 ${esc(IGLESIA.direccion)}</p><div class="act"><a class="btn" href="${esc(IGLESIA.mapa)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`,chips:['Eventos especiales','Dar ofrenda','Pedir oración']}}
-function lugar(){return {html:`<p>Nos reunimos en:</p><p>📍 <b>${esc(IGLESIA.direccion)}</b></p><div class="act"><a class="btn" href="${esc(IGLESIA.mapa)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`,chips:['Servicios en la iglesia','Eventos especiales']}}
-function ofrenda(tipo){const ex=tipo==='exterior';return {html:`<p>${ex?'Para enviar <b>desde el exterior</b> (transferencia internacional):':'Para enviar <b>desde Reino Unido</b> (transferencia local):'}</p>${IGLESIA.banco[tipo].map(f=>`<div class="fld"><div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div><button class="cp" data-copy="${esc(f[1])}">Copiar</button></div>`).join('')}<p style="margin-top:10px"><small>«Dios ama al dador alegre.» 2 Corintios 9:7</small></p>`,chips:[ex?'Desde Reino Unido':'Desde el exterior','Redes sociales','Pedir oración']}}
-function redes(){const R=IGLESIA.redes,L=[['WhatsApp','https://wa.me/'+IGLESIA.whatsapp],['Instagram',R.instagram],['YouTube',R.youtube],['Facebook',R.facebook]];return {html:`<p>Estas son nuestras redes. Toca la que quieras:</p><div class="soc">${L.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${ICO[l[0]]}${l[0]}</a>`).join('')}</div><p style="margin-top:8px"><small>WhatsApp: +44 7586 487028</small></p>`,chips:['Servicios en la iglesia','Eventos especiales']}}
-function pastor(){const P=IGLESIA.pastor;return {html:`<div class="pc"><span class="av">${ini(P.nombre)}</span><div><b>${esc(P.nombre)}</b><br><small>${esc(P.cargo)}</small></div></div><p style="margin-top:10px">El pastor <b>${esc(P.nombre)}</b> es el fundador de la iglesia y su guía espiritual.</p><p>Para cualquier consulta, puedes dirigirte a la junta directiva.</p>`,chips:['Líderes de la iglesia','Pedir oración','Redes sociales']}}
-function lideres(){const P=IGLESIA.pastor,J=IGLESIA.junta;return {html:`<p>Así está organizada la iglesia:</p><div class="org"><div class="pc"><span class="av">${ini(P.nombre)}</span><div><b>${esc(P.nombre)}</b><br><small>${esc(P.cargo)}</small></div></div><div class="stem"></div><div class="mem">${J.miembros.map(m=>`<div class="mc"><span class="av">${ini(m)}</span><span>${esc(m)}<small>Trustee</small></span></div>`).join('')}</div></div><p style="margin-top:10px"><b>${esc(J.titulo)}</b>: toda consulta de los hermanos se dirige a la junta, que en lo espiritual está sujeta al pastor.</p><div class="act"><button class="btn" data-say="Escribir a la junta">✉️ Escribir a la junta</button></div>`,chips:['¿Quién es el pastor?','Servicios en la iglesia']}}
 
-/* ----- chat ----- */
+/* =========================================================
+   CHAT
+   ========================================================= */
 const log=$('log');
-function add(html,who){if(!/typing/.test(html))log.querySelectorAll('.opts:not(.old)').forEach(o=>o.classList.add('old'));const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;if(!/typing/.test(html))d.insertAdjacentHTML('beforeend',`<span class="tm">${new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}${who==='me'?' ✓✓':''}</span>`);log.appendChild(d);if(who==='bot'&&d.offsetHeight>log.clientHeight*.7)log.scrollTop=d.offsetTop-log.offsetTop-8;else log.scrollTop=log.scrollHeight;return d}
-function chips(){}
+function add(html,who){if(!/typing/.test(html))log.querySelectorAll('.opts:not(.old),.menu:not(.old)').forEach(o=>o.classList.add('old'));const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;if(!/typing/.test(html))d.insertAdjacentHTML('beforeend',`<span class="tm">${new Date().toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})}${who==='me'?' ✓✓':''}</span>`);log.appendChild(d);if(who==='bot'&&d.offsetHeight>log.clientHeight*.7)log.scrollTop=d.offsetTop-log.offsetTop-8;else log.scrollTop=log.scrollHeight;return d}
 /* opciones como botones en columna dentro del mensaje */
 function opcionesHTML(list,r){
- const nav=[];if(pila.length>=1)nav.push('← Volver atrás');if(!(r&&r.home))nav.push('🏠 Menú principal');
- const main=(list||[]).filter(x=>!/^(← |🏠 )/.test(x));
+ const nav=[];if(pila.length>=1)nav.push(O('back'));if(!(r&&r.home))nav.push(O('menu'));
+ const main=list||[];
  if(!main.length&&!nav.length)return '';
- return `<div class="opts">${main.map(c=>`<button data-say="${esc(c)}">${esc(c)}</button>`).join('')}${main.length&&nav.length?'<div class="sep"></div>':''}${nav.map(c=>`<button class="nv" data-say="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+ const b=(o,c)=>`<button${c?' class="nv"':''} data-cmd="${esc(o.cmd)}" data-say="${esc(o.label)}">${esc(o.label)}</button>`;
+ return `<div class="opts">${main.map(o=>b(o)).join('')}${main.length&&nav.length?'<div class="sep"></div>':''}${nav.map(o=>b(o,1)).join('')}</div>`;
 }
 /* historial para poder ir atrás */
 const pila=[];
-function mostrar(r){const opts=opcionesHTML(r.chips,r);add(r.html+opts,'bot');pila.push({r,espera,pet:{...pet}});pintarNav(r.chips)}
-function pintarNav(list){
- const nav=pila.length>1?['← Atrás']:[];
- if(!(pila.at(-1)||{}).r?.home)nav.push('🏠 Menú');
+function mostrar(r){add(r.html+opcionesHTML(r.chips,r),'bot');pila.push({r,espera,pet:{...pet},lang});$('back').hidden=pila.length<=1}
+function atras(){
+ if(pila.length<=1){pila.length=0;mostrar(menu());return}
+ pila.pop();const prev=pila.pop();
+ if(prev.lang!==lang){pila.length=0;mostrar(menu());return}
+ espera=prev.espera;pet={...prev.pet};
+ pila.push(prev);add(`<p><small>↩ ${L('Volviste al paso anterior','You went back to the previous step')}</small></p>`+prev.r.html+opcionesHTML(prev.r.chips,prev.r),'bot');
  $('back').hidden=pila.length<=1;
 }
-function atras(){
- if(pila.length<=1){const r=menu();pila.length=0;mostrar(r);return}
- pila.pop();const prev=pila.pop();
- espera=prev.espera;pet={...prev.pet};
- pila.push(prev);add('<p><small>↩ Volviste al paso anterior</small></p>'+prev.r.html+opcionesHTML(prev.r.chips,prev.r),'bot');
- pintarNav(prev.r.chips);
+function ponerIdioma(l){
+ lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ $('q').placeholder=L('Escribe tu pregunta…','Type your question…');
+ $('q').setAttribute('aria-label',$('q').placeholder);
+ $('t-title').textContent=L('Asistente Iglesia','Church Assistant');
+ $('t-on').textContent=L('en línea','online');
+ $('t-menu').textContent=L('Menú','Menu');
+ $('back').setAttribute('aria-label',L('Atrás','Back'));
+ $('home').setAttribute('aria-label',L('Menú principal','Main menu'));
+ const c=$('card0');if(c)c.querySelector('span').textContent=L('Asistente virtual · responde al instante','Virtual assistant · instant replies');
 }
-async function enviar(texto){
- texto=texto.trim();if(!texto)return;
- add(texto,'me');$('q').value='';chips([]);
- const t=norm(texto);
- if(/^(← )?(atras|volver|volver atras|regresar|anterior)$/.test(t.replace('← ',''))||texto==='← Atrás'||texto==='← Volver atrás'){atras();return}
- if(/^(🏠 )?(menu|menu principal|inicio|cancelar|salir|empezar de nuevo)$/.test(t.replace('🏠 ',''))||texto==='🏠 Menú'||texto==='🏠 Menú principal'){espera=null;pet={};mostrar(menu());return}
- if(MENU.some(m=>m[2]===texto)||CH_INI.includes(texto)||['Escribir a la junta','Quiero hablar con alguien','Contactar a la iglesia'].includes(texto)){espera=null;pet={}}
+async function enviar(texto,cmd){
+ texto=String(texto||'').trim();if(!texto)return;
+ add(texto,'me');$('q').value='';
+ if(cmd==='back'||(!cmd&&/^(atras|volver|volver atras|regresar|anterior|back|go back)$/.test(norm(texto)))){atras();return}
+ if(cmd==='menu'||(!cmd&&/^(menu|menu principal|inicio|cancelar|salir|empezar de nuevo|main menu|start|cancel)$/.test(norm(texto)))){espera=null;pet={};mostrar(menu());return}
+ if(cmd==='lang_en'||cmd==='lang_es'){espera=null;pet={};ponerIdioma(cmd==='lang_en'?'en':'es');mostrar(bienvenida());return}
  const ty=add('<div class="typing"><i></i><i></i><i></i></div>','bot');ty.style.padding='0';
- const [r]=await Promise.all([responder(texto),new Promise(res=>setTimeout(res,550))]);
+ const [r]=await Promise.all([responder(texto,cmd),new Promise(res=>setTimeout(res,550))]);
  ty.remove();mostrar(r);
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();enviar($('q').value)});
-log.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(err){try{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}b.textContent=ok?'Copiado ✓':'Mantén presionado';b.classList.toggle('done',ok);setTimeout(()=>{b.textContent='Copiar';b.classList.remove('done')},1800)});
-$('back').addEventListener('click',()=>{add('← Atrás','me');atras()});
-$('home').addEventListener('click',()=>enviar('🏠 Menú'));
-log.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)enviar(s.dataset.say)});
-log.insertAdjacentHTML('afterbegin','<div class="card0"><img src="avatar.png?v=2" alt=""><b>Iglesia Jesucristo es el Camino</b><span>Asistente virtual · responde al instante</span><em>221 High St, Gateshead</em></div>');
+log.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-copy]');
+ if(b){let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(err){try{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+  b.textContent=ok?L('Copiado ✓','Copied ✓'):L('Mantén presionado','Press and hold');b.classList.toggle('done',ok);setTimeout(()=>{b.textContent=L('Copiar','Copy');b.classList.remove('done')},1800);return}
+ const s=e.target.closest('[data-say]');if(s)enviar(s.dataset.say,s.dataset.cmd||'');
+});
+$('back').addEventListener('click',()=>enviar(O('back').label,'back'));
+$('home').addEventListener('click',()=>enviar(O('menu').label,'menu'));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===lang)return;enviar(b.dataset.lang==='en'?'English':'Español',b.dataset.lang==='en'?'lang_en':'lang_es')}));
+log.insertAdjacentHTML('afterbegin','<div class="card0" id="card0"><img src="avatar.png?v=2" alt=""><b>Iglesia Jesucristo es el Camino</b><span></span><em>221 High St, Gateshead</em></div>');
+ponerIdioma(lang);
 mostrar(bienvenida());log.scrollTop=0;
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }
+
 </script>
 </body>
 </html>
