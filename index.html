@@ -95,8 +95,15 @@ header>div{min-width:0}
 .soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .soc a{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:12px;border:1px solid var(--line);padding:0 10px;color:var(--ink);text-decoration:none;font-weight:600;background:rgba(255,255,255,.03)}
 .soc svg{width:24px;height:24px;flex:none}
-#chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
-#chips::-webkit-scrollbar{display:none}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opts button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(233,189,98,.1);color:var(--ink);font-weight:700;font-size:16px;text-align:start;padding:10px 14px}
+.opts button::after{content:"›";font-size:24px;line-height:1;color:var(--gold)}
+.opts button:active{background:rgba(233,189,98,.25)}
+.opts .nv{border-color:var(--line);background:rgba(255,255,255,.04);font-weight:600;font-size:15px;min-height:44px}
+.opts .nv::after{content:""}
+.opts .sep{height:1px;background:var(--line);margin:2px 0}
+.opts.old{opacity:.45;pointer-events:none}
+.opts.old button{border-color:var(--line)}
 .chip{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--gold);background:rgba(233,189,98,.08);color:var(--ink);padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}
 form{display:flex;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(11,23,52,.95)}
 #q{flex:1;font-size:16px;color:var(--ink);background:#0f1d42;border:1px solid var(--line);border-radius:24px;padding:12px 16px}
@@ -111,7 +118,6 @@ form{display:flex;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-botto
 <button class="hb" id="home" aria-label="Menú principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Menú</span></button>
 </header>
 <div id="log" aria-live="polite"></div>
-<div id="chips" aria-label="Preguntas rápidas"></div>
 <input id="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <form id="f"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta"><button id="send" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b1734"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
 </div>
@@ -375,37 +381,42 @@ function lideres(){const P=IGLESIA.pastor,J=IGLESIA.junta;return {html:`<p>Así 
 
 /* ----- chat ----- */
 const log=$('log');
-function add(html,who){const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;if(!/typing/.test(html))d.insertAdjacentHTML('beforeend',`<span class="tm">${new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}${who==='me'?' ✓✓':''}</span>`);log.appendChild(d);if(who==='bot'&&d.offsetHeight>log.clientHeight*.7)log.scrollTop=d.offsetTop-log.offsetTop-8;else log.scrollTop=log.scrollHeight;return d}
-function chips(list){$('chips').innerHTML=(list||[]).map(c=>`<button class="chip${/^(← |🏠 )/.test(c)?' nav':''}">${esc(c)}</button>`).join('')}
+function add(html,who){if(!/typing/.test(html))log.querySelectorAll('.opts:not(.old)').forEach(o=>o.classList.add('old'));const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;if(!/typing/.test(html))d.insertAdjacentHTML('beforeend',`<span class="tm">${new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}${who==='me'?' ✓✓':''}</span>`);log.appendChild(d);if(who==='bot'&&d.offsetHeight>log.clientHeight*.7)log.scrollTop=d.offsetTop-log.offsetTop-8;else log.scrollTop=log.scrollHeight;return d}
+function chips(){}
+/* opciones como botones en columna dentro del mensaje */
+function opcionesHTML(list,r){
+ const nav=[];if(pila.length>=1)nav.push('← Volver atrás');if(!(r&&r.home))nav.push('🏠 Menú principal');
+ const main=(list||[]).filter(x=>!/^(← |🏠 )/.test(x));
+ if(!main.length&&!nav.length)return '';
+ return `<div class="opts">${main.map(c=>`<button data-say="${esc(c)}">${esc(c)}</button>`).join('')}${main.length&&nav.length?'<div class="sep"></div>':''}${nav.map(c=>`<button class="nv" data-say="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+}
 /* historial para poder ir atrás */
 const pila=[];
-function mostrar(r){add(r.html,'bot');pila.push({r,espera,pet:{...pet}});pintarNav(r.chips)}
+function mostrar(r){const opts=opcionesHTML(r.chips,r);add(r.html+opts,'bot');pila.push({r,espera,pet:{...pet}});pintarNav(r.chips)}
 function pintarNav(list){
  const nav=pila.length>1?['← Atrás']:[];
  if(!(pila.at(-1)||{}).r?.home)nav.push('🏠 Menú');
- chips([...nav,...(list||[])]);
  $('back').hidden=pila.length<=1;
 }
 function atras(){
  if(pila.length<=1){const r=menu();pila.length=0;mostrar(r);return}
  pila.pop();const prev=pila.pop();
  espera=prev.espera;pet={...prev.pet};
- add('<p><small>↩ Volviste al paso anterior</small></p>'+prev.r.html,'bot');
- pila.push(prev);pintarNav(prev.r.chips);
+ pila.push(prev);add('<p><small>↩ Volviste al paso anterior</small></p>'+prev.r.html+opcionesHTML(prev.r.chips,prev.r),'bot');
+ pintarNav(prev.r.chips);
 }
 async function enviar(texto){
  texto=texto.trim();if(!texto)return;
  add(texto,'me');$('q').value='';chips([]);
  const t=norm(texto);
- if(/^(← )?(atras|volver|regresar|anterior)$/.test(t.replace('← ',''))||texto==='← Atrás'){atras();return}
- if(/^(🏠 )?(menu|menu principal|inicio|cancelar|salir|empezar de nuevo)$/.test(t.replace('🏠 ',''))||texto==='🏠 Menú'){espera=null;pet={};mostrar(menu());return}
+ if(/^(← )?(atras|volver|volver atras|regresar|anterior)$/.test(t.replace('← ',''))||texto==='← Atrás'||texto==='← Volver atrás'){atras();return}
+ if(/^(🏠 )?(menu|menu principal|inicio|cancelar|salir|empezar de nuevo)$/.test(t.replace('🏠 ',''))||texto==='🏠 Menú'||texto==='🏠 Menú principal'){espera=null;pet={};mostrar(menu());return}
  if(MENU.some(m=>m[2]===texto)||CH_INI.includes(texto)||['Escribir a la junta','Quiero hablar con alguien','Contactar a la iglesia'].includes(texto)){espera=null;pet={}}
  const ty=add('<div class="typing"><i></i><i></i><i></i></div>','bot');ty.style.padding='0';
  const [r]=await Promise.all([responder(texto),new Promise(res=>setTimeout(res,550))]);
  ty.remove();mostrar(r);
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();enviar($('q').value)});
-$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)enviar(c.textContent)});
 log.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(err){try{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}b.textContent=ok?'Copiado ✓':'Mantén presionado';b.classList.toggle('done',ok);setTimeout(()=>{b.textContent='Copiar';b.classList.remove('done')},1800)});
 $('back').addEventListener('click',()=>{add('← Atrás','me');atras()});
 $('home').addEventListener('click',()=>enviar('🏠 Menú'));
