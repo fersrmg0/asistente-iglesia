@@ -1,6 +1,6 @@
 /* Service worker de la app de la iglesia.
    Cambia el número de VERSION cada vez que subas un index.html nuevo. */
-const VERSION = 'asistente-v9';
+const VERSION = 'asistente-v10';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -32,6 +32,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Lo de otros sitios (Google Calendar, fuentes, redes) va directo a internet
   if (url.origin !== self.location.origin) return;
+  // Audios del video: van directo (el teléfono los pide por partes)
+  if (/\.mp3$/i.test(url.pathname)) return;
 
   // Páginas: primero internet (para tener siempre lo último); sin conexión, la copia guardada
   if (req.mode === 'navigate') {

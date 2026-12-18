@@ -787,25 +787,18 @@ function panel(k){
  };
  return top+`<div class="pc2">${P[k]}</div>`;
 }
-let introOn=false,introIdx=0,introTimer=null,introMute=false,vozLista=[];
-function cargarVoces(){try{vozLista=speechSynthesis.getVoices()}catch(e){}}
-if('speechSynthesis' in window){cargarVoces();speechSynthesis.onvoiceschanged=cargarVoces}
-function hablar(txt){
- return new Promise(res=>{
-  if(introMute||!('speechSynthesis' in window))return res();
-  try{
-   speechSynthesis.cancel();
-   const u=new SpeechSynthesisUtterance(txt);u.lang=lang==='en'?'en-GB':'es-ES';u.rate=lang==='en'?1:1.05;
-   const pre=lang==='en'?/^en/i:/^es/i;
-   const vs=vozLista.filter(v=>pre.test(v.lang));
-   const v=vs.find(v=>/google|natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>/es-(US|MX|419)|en-GB/i.test(v.lang))||vs[0];
-   if(v)u.voice=v;
-   let fin=false;const ok=()=>{if(!fin){fin=true;res()}};
-   u.onend=ok;u.onerror=ok;setTimeout(ok,9000);
-   speechSynthesis.speak(u);
-  }catch(e){res()}
- });
+/* audio grabado: cada escena empieza en su segundo exacto */
+const AUD={es:{src:'voz-es.mp3',ini:[0,4.62,9.22,14.22,18.52,23.22,27.92],total:31.49},en:{src:'voz-en.mp3',ini:[0,4.38,8.98,13.98,18.28,22.58,27.16],total:30.7}};
+let introOn=false,introIdx=-1,introMute=false,aud=null,audOK=false,tStart=0,lastC=0,lastW=0,loop=null;
+function reloj(){
+ const w=performance.now();
+ if(audOK&&aud){
+  if(aud.currentTime>0||w-tStart<2500){lastC=aud.currentTime;lastW=w;return lastC}
+  audOK=false;
+ }
+ return lastC+(w-lastW)/1000;
 }
+function pararAudio(){clearInterval(loop);loop=null;if(aud){try{aud.pause()}catch(e){}aud=null}}
 function abrirIntro(){
  const o=$('intro');o.hidden=false;introOn=false;
  o.innerHTML=`<div class="in0"><img src="avatar.png?v=2" alt=""><h2>${L('¡Bienvenido!','Welcome!')}</h2><p>${L('Mira en 30 segundos todo lo que puedes hacer con el asistente de la iglesia.','See in 30 seconds everything you can do with the church assistant.')}</p>
@@ -814,52 +807,58 @@ function abrirIntro(){
  $('i-ver').onclick=verIntro;$('i-skip0').onclick=cerrarIntro;
 }
 function verIntro(){
- const o=$('intro');introOn=true;introIdx=0;
+ const o=$('intro');pararAudio();introOn=true;introIdx=-1;
+ const A=AUD[lang];
  o.innerHTML=`<div class="iv"><div class="itop"><div class="bars">${ESCENAS.map(()=>'<i><b></b></i>').join('')}</div>
 <div class="ibt"><button id="i-mute" aria-label="Sonido">${introMute?'🔇':'🔊'}</button><button id="i-skip">${L('Saltar','Skip')} ⏭</button></div></div>
 <div class="phone"><div class="scr" id="i-scr"></div><div class="dedo" id="i-dedo">👆</div></div>
 <div class="cap" id="i-cap"></div></div>`;
  $('i-skip').onclick=cerrarIntro;
- $('i-mute').onclick=()=>{introMute=!introMute;$('i-mute').textContent=introMute?'🔇':'🔊';if(introMute)try{speechSynthesis.cancel()}catch(e){}};
- escena(0);
+ $('i-mute').onclick=()=>{introMute=!introMute;$('i-mute').textContent=introMute?'🔇':'🔊';if(aud)aud.muted=introMute};
+ aud=new Audio(A.src);aud.preload='auto';aud.muted=introMute;audOK=true;
+ aud.onerror=()=>{audOK=false};
+ tStart=lastW=performance.now();lastC=0;
+ try{const pr=aud.play();if(pr&&pr.catch)pr.catch(()=>{audOK=false})}catch(e){audOK=false}
+ loop=setInterval(()=>{
+  if(!introOn)return;
+  const c=reloj();
+  if(c>=A.total-.05){pararAudio();fin();return}
+  let k=0;A.ini.forEach((v,n)=>{if(c>=v)k=n});
+  if(k!==introIdx)escena(k);
+ },80);
 }
 async function escena(i){
  if(!introOn)return;
- if(i>=ESCENAS.length){fin();return}
- introIdx=i;const E=ESCENAS[i];
- document.querySelectorAll('#intro .bars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'now':'';if(j===i)b.firstChild.style.animationDuration=E.t+'s'});
+ introIdx=i;const E=ESCENAS[i],A=AUD[lang];
+ const dur=(A.ini[i+1]??A.total)-A.ini[i];
+ document.querySelectorAll('#intro .bars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'now':'';if(j===i)b.firstChild.style.animationDuration=dur+'s'});
  const cap=$('i-cap');cap.classList.remove('in');void cap.offsetWidth;cap.innerHTML=E[lang];cap.classList.add('in');
  const scr=$('i-scr'),dedo=$('i-dedo');dedo.className='dedo';
- const voz=hablar(lang==='en'?E.ve:E.vs);
- const tiempo=new Promise(r=>setTimeout(r,E.t*1000));
  if(E.toca){
   scr.innerHTML=panel('menu');
   const it=scr.querySelector(`.mi[data-k="${E.toca}"]`);
-  await espera2(200);
-  if(!introOn||introIdx!==i)return;
+  await espera2(150);if(!introOn||introIdx!==i)return;
   const ph=scr.parentNode.getBoundingClientRect(),r=it.getBoundingClientRect();
   dedo.style.left=(r.left-ph.left+r.width*.55)+'px';dedo.style.top=(r.top-ph.top+r.height*.05)+'px';dedo.className='dedo on';
-  await espera2(900);if(!introOn||introIdx!==i)return;
+  await espera2(850);if(!introOn||introIdx!==i)return;
   it.classList.add('tap');dedo.classList.add('tap');
-  await espera2(450);if(!introOn||introIdx!==i)return;
+  await espera2(400);if(!introOn||introIdx!==i)return;
   dedo.className='dedo';
   scr.innerHTML=panel(E.pan);scr.firstElementChild.nextElementSibling.classList.add('slide');
   if(E.pan==='oracion'){await espera2(1700);if(introOn&&introIdx===i){const b=scr.querySelector('.bt');b.classList.add('press');await espera2(400);if(introOn&&introIdx===i)scr.querySelector('.ok').classList.add('show')}}
  }else{
   scr.innerHTML=panel(E.pan);
-  if(E.pan==='menu'){await espera2(600);if(introOn&&introIdx===i){const ph=scr.parentNode.getBoundingClientRect(),r=scr.querySelector('.mm').getBoundingClientRect();dedo.style.left=(r.left-ph.left+r.width*.5)+'px';dedo.style.top=(r.top-ph.top+r.height*.45)+'px';dedo.className='dedo on pulse'}}
+  if(E.pan==='menu'){await espera2(500);if(introOn&&introIdx===i){const ph=scr.parentNode.getBoundingClientRect(),r=scr.querySelector('.mm').getBoundingClientRect();dedo.style.left=(r.left-ph.left+r.width*.5)+'px';dedo.style.top=(r.top-ph.top+r.height*.45)+'px';dedo.className='dedo on pulse'}}
  }
- await Promise.all([tiempo,voz]);
- if(introOn&&introIdx===i)escena(i+1);
 }
 const espera2=ms=>new Promise(r=>setTimeout(r,ms));
 function fin(){
- introOn=false;const o=$('intro');
+ introOn=false;pararAudio();const o=$('intro');
  o.innerHTML=`<div class="in0"><img src="avatar.png?v=2" alt=""><h2>${L('¡Listo!','All set!')}</h2><p>${L('Ya sabes cómo usar el asistente. Dios te bendiga. 🙏','Now you know how to use the assistant. God bless you. 🙏')}</p>
 <button class="ib" id="i-go">${L('Ir al asistente','Go to the assistant')} →</button><button class="ib2" id="i-rep">↺ ${L('Ver otra vez','Watch again')}</button></div>`;
  $('i-go').onclick=cerrarIntro;$('i-rep').onclick=verIntro;
 }
-function cerrarIntro(){introOn=false;try{speechSynthesis.cancel()}catch(e){}$('intro').hidden=true;$('intro').innerHTML='';try{localStorage.setItem('introVisto','1')}catch(e){}$('q').focus({preventScroll:true})}
+function cerrarIntro(){introOn=false;pararAudio();$('intro').hidden=true;$('intro').innerHTML='';try{localStorage.setItem('introVisto','1')}catch(e){}$('q').focus({preventScroll:true})}
 
 ponerIdioma(lang);
 mostrar(bienvenida());log.scrollTop=0;
