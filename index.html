@@ -121,6 +121,35 @@ form{display:flex;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-botto
 .lg button.on{background:var(--gold);color:#0b1734}
 header{gap:8px!important;padding-left:12px!important;padding-right:12px!important}
 @media(max-width:430px){.hb span{display:none}header b{font-size:15px!important}.av0{width:40px!important;height:40px!important}}
+.fm{margin-top:10px;display:flex;flex-direction:column}
+.fm>label{font-weight:700;font-size:15px;margin:12px 0 6px;color:var(--ink)}
+.fm .req{color:var(--gold)}
+.fm .opc{font-weight:400;color:var(--mute);font-size:13px}
+.fm textarea,.fm>input{width:100%;box-sizing:border-box;border-radius:12px;border:1.5px solid var(--gold);background:#0b1734;color:var(--ink);font:inherit;font-size:16px;padding:12px;outline:none}
+.fm textarea{min-height:110px;resize:vertical}
+.fm textarea:focus,.fm>input:focus{box-shadow:0 0 0 3px rgba(233,189,98,.3)}
+.fm ::placeholder{color:#8f9bc0}
+.fm .bad{border-color:#ff7b7b;box-shadow:0 0 0 3px rgba(255,123,123,.25)}
+.fm .nt{color:var(--mute);font-size:13px;margin-top:5px}
+.fm .er{color:#ff9d9d;font-size:14px;margin-top:6px;font-weight:700}
+.fm .hint{margin-top:10px;font-size:14px;color:var(--gold);font-weight:700}
+.fm .pv{display:flex;flex-direction:column;gap:8px}
+.fm .pv label{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15px;cursor:pointer}
+.fm .pv input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.fm .pv label:has(input:checked){border-color:var(--gold);background:rgba(233,189,98,.1)}
+.fm .go{margin-top:16px;min-height:54px;border:0;border-radius:14px;background:var(--gold);color:#0b1734;font-weight:800;font-size:17px}
+.fm.old{opacity:.55}
+.fm.old .go{display:none}
+.cnav{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.cnav .cn{flex:none;font-size:13px;font-weight:700;color:var(--mute);min-width:38px;text-align:center}
+.cb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;padding:6px 8px;line-height:1.2}
+.cb small{font-size:12px;color:var(--mute);font-weight:600;margin-top:2px}
+.cb.nx{border-color:var(--gold);background:var(--gold);color:#0b1734}
+.cb.nx small{color:#3a3020}
+.cb:disabled{opacity:.35}
+.ctip{display:block;text-align:center;color:var(--mute);font-size:12px;margin:2px 0 10px}
+.mtn .pt{cursor:pointer}
+.mtn{margin:6px 0 8px!important}
 </style>
 <div class="app">
 <header>
@@ -403,11 +432,12 @@ const PASOS=[
 const PX=i=>PASOS[i][lang];
 const MP=[[40,196],[150,182],[95,150],[200,120],[115,88],[160,46]];
 function curva(P){let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d}
+let camN=0;
 function montana(i){
- const lit=i>0?curva(MP.slice(0,i+1)):'';const [x,y]=MP[i];
+ const lit=i>0?curva(MP.slice(0,i+1)):'';const [x,y]=MP[i];const g='lx'+(++camN);
  return `<svg class="mtn" viewBox="0 0 300 215" role="img" aria-label="${L('Montaña del camino del Evangelio','Mountain of the path of the Gospel')}">
-<defs><radialGradient id="lx${i}"><stop offset="0" stop-color="#fff3cf"/><stop offset=".4" stop-color="#ffdc93" stop-opacity=".5"/><stop offset="1" stop-color="#ffdc93" stop-opacity="0"/></radialGradient></defs>
-<circle cx="160" cy="26" r="62" fill="url(#lx${i})"/>
+<defs><radialGradient id="${g}"><stop offset="0" stop-color="#fff3cf"/><stop offset=".4" stop-color="#ffdc93" stop-opacity=".5"/><stop offset="1" stop-color="#ffdc93" stop-opacity="0"/></radialGradient></defs>
+<circle cx="160" cy="26" r="62" fill="url(#${g})"/>
 <polygon points="-10,215 40,160 80,140 160,38 205,92 230,86 310,215" fill="#24408a"/>
 <polygon points="160,38 205,92 230,86 310,215 175,215 145,120" fill="#1a2f66"/>
 <polygon points="160,38 147,62 155,58 162,70 170,58 178,64" fill="#f4ecf7" opacity=".9"/>
@@ -415,25 +445,34 @@ function montana(i){
 <g stroke="#ffe8b0" stroke-width="4" stroke-linecap="round"><path d="M160,6 V34"/><path d="M150,15 H170"/></g>
 <path d="${curva(MP)}" fill="none" stroke="#5b73b8" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
 ${lit?`<path d="${lit}" fill="none" stroke="#ffdc93" stroke-width="3.5" stroke-linecap="round"/>`:''}
-${MP.map(([a,b],j)=>`<circle cx="${a}" cy="${b}" r="${j===i?7:5}" fill="${j<=i?'#ffdc93':'#1a2b58'}" stroke="#ffdc93" stroke-width="2"/>`).join('')}
-<circle cx="${x}" cy="${y-17}" r="11" fill="#e9bd62"/><text x="${x}" y="${y-13}" text-anchor="middle" style="font:700 ${lang==='en'?8:10}px Inter,sans-serif;fill:#0b1734">${L('Tú','You')}</text>
+${MP.map(([a,b],j)=>`<g class="pt" data-paso="${j}" role="button" aria-label="${esc(PX(j).p+': '+PX(j).t)}"><circle cx="${a}" cy="${b}" r="18" fill="transparent"/><circle cx="${a}" cy="${b}" r="${j===i?9:7.5}" fill="${j<=i?'#ffdc93':'#1a2b58'}" stroke="#ffdc93" stroke-width="2"/><text x="${a}" y="${b+3.5}" text-anchor="middle" style="font:700 10px Inter,sans-serif;fill:${j<=i?'#0b1734':'#ffdc93'};pointer-events:none">${j===0?'•':j}</text></g>`).join('')}
+<g style="pointer-events:none"><circle cx="${x}" cy="${y-21}" r="11" fill="#e9bd62"/><text x="${x}" y="${y-17}" text-anchor="middle" style="font:700 ${lang==='en'?8:10}px Inter,sans-serif;fill:#0b1734">${L('Tú','You')}</text></g>
 </svg>`;
 }
-function caminoPaso(i,intro){
- const s=PX(i),ult=i===PASOS.length-1,ch=[];
- if(!ult)ch.push(O('paso:'+(i+1),`${L('Siguiente','Next')} → ${PX(i+1).p}: ${PX(i+1).t}`));
- if(ult)ch.push(O('aceptar'));
- ch.push(O('hablar_pastor'));
- if(i>0)ch.push(O('paso:'+(i-1),`← ${L('Anterior','Previous')}: ${PX(i-1).p}`));
- if(ult)ch.push(O('camino0'));
- return {html:`${intro?`<p>✝️ ${L('Te invitamos a recorrer <b>el camino del Evangelio</b>, paso a paso: desde estar sin rumbo, hasta la vida eterna con Dios.','We invite you to walk <b>the path of the Gospel</b>, step by step: from being lost, to eternal life with God.')}</p>`:''}${montana(i)}
-<div class="dots">${PASOS.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
+/* contenido de un paso (se cambia ahí mismo, sin mensajes nuevos) */
+function camInner(i){
+ const s=PX(i),ult=i===PASOS.length-1;
+ return `${montana(i)}
+<div class="cnav">
+<button class="cb" data-paso="${i-1}" ${i===0?'disabled':''}><b>← ${L('Anterior','Previous')}</b><small>${i>0?esc(PX(i-1).p):'&nbsp;'}</small></button>
+<span class="cn">${i+1} / ${PASOS.length}</span>
+${ult?`<button class="cb nx" data-paso="0"><b>↺ ${L('Inicio','Start')}</b><small>${esc(PX(0).t)}</small></button>`:`<button class="cb nx" data-paso="${i+1}"><b>${L('Siguiente','Next')} →</b><small>${esc(PX(i+1).p)}</small></button>`}
+</div>
+<small class="ctip">👆 ${L('También puedes tocar los puntos de la montaña.','You can also tap the points on the mountain.')}</small>
 <span class="pk">${s.k}</span><span class="ph">${s.h}</span>
 <p>${s.x}</p>${versoHTML(PASOS[i].v)}
 <div class="sum2">${s.s}</div>
-${i===2||ult?`<p style="margin-top:10px"><small>${L('¿Quieres hablar de esto con alguien? El pastor <b>Gregorio Rosales</b> estará feliz de escucharte.','Would you like to talk about this with someone? Pastor <b>Gregorio Rosales</b> will be happy to listen to you.')}</small></p>`:''}`,chips:ch};
+${i===2||ult?`<p style="margin-top:10px"><small>${L('¿Quieres hablar de esto con alguien? El pastor <b>Gregorio Rosales</b> estará feliz de escucharte.','Would you like to talk about this with someone? Pastor <b>Gregorio Rosales</b> will be happy to listen to you.')}</small></p>`:''}`;
 }
-
+function caminoPaso(i,intro){
+ return {html:`${intro!==false?`<p>✝️ ${L('Te invitamos a recorrer <b>el camino del Evangelio</b>, paso a paso: desde estar sin rumbo, hasta la vida eterna con Dios.','We invite you to walk <b>the path of the Gospel</b>, step by step: from being lost, to eternal life with God.')}</p>`:''}<div class="cam">${camInner(i)}</div>`,chips:[O('aceptar'),O('hablar_pastor')]};
+}
+function irPaso(cam,n){
+ if(isNaN(n)||n<0||n>=PASOS.length)return;
+ cam.innerHTML=camInner(n);
+ const top=cam.getBoundingClientRect().top-log.getBoundingClientRect().top;
+ if(top<0||top>log.clientHeight*.4)log.scrollTo({top:log.scrollTop+top-8,behavior:'smooth'});
+}
 /* =========================================================
    MENSAJES: se envían por Web3Forms (correo de la iglesia).
    WhatsApp queda como segunda opción.
@@ -456,18 +495,50 @@ async function enviarForm(p){
  marcarEnvio();return true;
 }
 const altWA=txt=>`<div class="act" style="margin-top:8px"><small style="width:100%">${L('¿Tienes WhatsApp instalado? También puedes:','Do you have WhatsApp installed? You can also:')}</small><a class="btn wa" style="min-height:38px;font-size:14px" href="${esc(waLink(txt))}" target="_blank" rel="noopener">${WA} ${L('Enviarlo por WhatsApp','Send it by WhatsApp')}</a></div>`;
+/* formulario con casillas dentro del chat */
+function formHTML(tipo,o){
+ const ora=tipo==='oracion';
+ return `<form class="fm" data-form="${tipo}" novalidate>
+<label>${o.lblTexto} <span class="req">*</span></label>
+<textarea name="texto" rows="4" placeholder="${esc(o.phTexto)}"></textarea>
+<div class="er" hidden>${L('Por favor escribe tu ','Please write your ')}${ora?L('petición','request'):L('mensaje','message')} 🙏</div>
+<label>${L('Tu nombre','Your name')} <span class="opc">${L('(opcional)','(optional)')}</span></label>
+<input name="nombre" autocomplete="name" placeholder="${esc(L('Escribe tu nombre','Type your name'))}">
+<small class="nt">${L('Si lo dejas vacío, se enviará como <b>anónimo</b>.','If you leave it empty, it will be sent as <b>anonymous</b>.')}</small>
+<label>${ora?L('Tu número de teléfono','Your phone number'):L('Tu teléfono o correo','Your phone or email')} <span class="opc">${L('(opcional)','(optional)')}</span></label>
+<input name="contacto" ${ora?'type="tel" inputmode="tel" autocomplete="tel"':'autocomplete="email"'} placeholder="${esc(ora?L('Ej: 07123 456789','e.g. 07123 456789'):L('Teléfono o correo','Phone or email'))}">
+<small class="nt">${ora?L('Déjanos tu número si quieres que te llamemos.','Leave your number if you would like us to call you.'):L('Para poder responderte.','So we can reply to you.')}</small>
+${ora?`<label>${L('¿Quién puede ver tu petición?','Who can see your request?')}</label>
+<div class="pv"><label><input type="radio" name="priv" value="no" checked><span>🙏 ${L('Que la iglesia ore conmigo','The church may pray with me')}</span></label><label><input type="radio" name="priv" value="si"><span>🔒 ${L('Privada, solo el pastor','Private, pastor only')}</span></label></div>`:''}
+<div class="hint" hidden>✍️ ${L('Pusimos lo que escribiste aquí arriba. Revísalo y toca el botón dorado.','We put what you typed up here. Check it and tap the gold button.')}</div>
+<button type="submit" class="go">${ora?L('Enviar mi petición 🙏','Send my request 🙏'):L('Enviar mensaje ✉️','Send message ✉️')}</button>
+</form>`;
+}
 function iniciarOracion(){
- espera='oracion_texto';pet={tipo:'oracion',t0:Date.now(),lang};
- return {html:`<span class="step">${L('Paso 1 de 4','Step 1 of 4')}</span><p>${L('Con gusto oramos por ti. 🙏','We will gladly pray for you. 🙏')}</p><p>${L('Escribe aquí tu <b>petición de oración</b>: por qué o por quién quieres que oremos.','Write your <b>prayer request</b> here: what or who you would like us to pray for.')}</p><small>${L('Nosotros la recibimos directamente. Si cambias de idea, toca ← Volver atrás o Menú.','We receive it directly. If you change your mind, tap ← Go back or Menu.')}</small>${altWA(L('🙏 Hola, quisiera pedir oración por: ','🙏 Hello, I would like to ask for prayer for: '))}`};
+ espera='form_oracion';pet={tipo:'oracion',t0:Date.now(),lang};
+ return {html:`<p>${L('Con gusto oramos por ti. 🙏','We will gladly pray for you. 🙏')}</p><p>${L('Llena las casillas y toca <b>Enviar</b>. Solo la petición es necesaria; tu nombre y tu número son opcionales.','Fill in the boxes and tap <b>Send</b>. Only the request is needed; your name and number are optional.')}</p>`+formHTML('oracion',{lblTexto:L('¿Por qué o por quién quieres que oremos?','What or who would you like us to pray for?'),phTexto:L('Escribe aquí tu petición de oración…','Write your prayer request here…')})+altWA(L('🙏 Hola, quisiera pedir oración por: ','🙏 Hello, I would like to ask for prayer for: '))};
 }
 function iniciarContacto(destino){
- espera='msg_texto';pet={tipo:'contacto',destino,t0:Date.now(),lang};
- const tit={Pastor:L('Escribe tu mensaje para el <b>pastor Gregorio Rosales</b>. Cuéntale lo que quieras: él estará feliz de escucharte.','Write your message for <b>Pastor Gregorio Rosales</b>. Tell him whatever you like: he will be happy to listen to you.'),
+ espera='form_contacto';pet={tipo:'contacto',destino,t0:Date.now(),lang};
+ const tit={Pastor:L('Escribe tu mensaje para el <b>pastor Gregorio Rosales</b>. Él estará feliz de escucharte.','Write your message for <b>Pastor Gregorio Rosales</b>. He will be happy to listen to you.'),
   Junta:L('Escribe tu mensaje para la <b>junta directiva</b>.','Write your message for the <b>board of trustees</b>.'),
   Conocer:L('🎉 ¡Qué alegría! Cuéntanos tu decisión o lo que quieras preguntar, y alguien de la iglesia te acompañará en este paso.','🎉 What joy! Tell us about your decision or anything you would like to ask, and someone from the church will walk with you in this step.'),
   Iglesia:L('Escribe tu mensaje para la iglesia.','Write your message for the church.')}[destino];
  const wa={Pastor:L('Hola, quisiera hablar con el pastor Gregorio Rosales.','Hello, I would like to talk to Pastor Gregorio Rosales.'),Junta:L('Hola, quisiera comunicarme con la junta directiva.','Hello, I would like to contact the board of trustees.'),Conocer:L('Hola, quiero conocer a Jesús y saber más sobre la salvación.','Hello, I want to know Jesus and learn more about salvation.'),Iglesia:L('Hola, quisiera comunicarme con la iglesia.','Hello, I would like to contact the church.')}[destino];
- return {html:`<span class="step">${L('Paso 1 de 3','Step 1 of 3')}</span><p>✉️ ${tit}</p><p><small>${L('Escríbelo aquí mismo; nosotros lo recibimos directamente.','Write it right here; we receive it directly.')}</small></p>${altWA(wa)}`};
+ return {html:`<p>✉️ ${tit}</p><p><small>${L('Llena las casillas y toca <b>Enviar</b>. Solo el mensaje es necesario.','Fill in the boxes and tap <b>Send</b>. Only the message is needed.')}</small></p>`+formHTML('contacto',{lblTexto:L('Tu mensaje','Your message'),phTexto:L('Escribe aquí tu mensaje…','Write your message here…')})+altWA(wa)};
+}
+/* al tocar Enviar en el formulario */
+async function enviarFormulario(f){
+ const texto=f.texto.value.trim();
+ if(!texto){f.texto.classList.add('bad');f.querySelector('.er').hidden=false;f.texto.focus();return}
+ const nombre=f.nombre.value.trim(),contacto=f.contacto.value.trim();
+ pet.texto=texto;pet.nombre=nombre||L('Anónimo','Anonymous');pet.contacto=contacto;pet.temas=temasDe(texto);pet.urgente=CRISIS.test(norm(texto));
+ if(pet.tipo==='oracion')pet.priv=(f.querySelector('input[name=priv]:checked')||{}).value==='si';
+ f.classList.add('old');f.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true);
+ add((pet.tipo==='oracion'?'🙏 ':'✉️ ')+texto,'me');
+ const ty=add('<div class="typing"><i></i><i></i><i></i></div>','bot');ty.style.padding='0';
+ const [r]=await Promise.all([finalizar(),new Promise(res=>setTimeout(res,700))]);
+ ty.remove();mostrar(r);
 }
 async function finalizar(){
  const p=pet;espera=null;
@@ -528,20 +599,7 @@ const pareceIngles=t=>((t.match(EN_RX)||[]).length>=1)&&((t.match(ES_RX)||[]).le
 async function responder(texto,cmd){
  const t=norm(texto);
  // emergencia: si alguien menciona hacerse daño, se atiende primero
- if(!cmd&&CRISIS.test(t)){
-  if(espera==='oracion_texto'||espera==='msg_texto'){pet.texto=texto;pet.urgente=true;pet.temas=temasDe(texto);espera=pet.tipo==='oracion'?'oracion_nombre':'msg_nombre';
-   return {html:crisisHTML()+`<p style="margin-top:12px">${L('Tu mensaje también le llegará al pastor de inmediato.','Your message will also reach the pastor straight away.')} <span class="step">${pet.tipo==='oracion'?L('Paso 2 de 4','Step 2 of 4'):L('Paso 2 de 3','Step 2 of 3')}</span><br>${L('¿Cuál es tu nombre?','What is your name?')}</p>`,chips:[O('anon')]}}
-  return {html:crisisHTML(),chips:[O('oracion'),O('contacto')]};
- }
- // --- petición de oración: texto → nombre → privada → contacto → enviar
- if(espera==='oracion_texto'&&!cmd){pet.texto=texto;pet.temas=temasDe(texto);espera='oracion_nombre';return {html:`<span class="step">${L('Paso 2 de 4','Step 2 of 4')}</span><p>${L('Gracias por confiar en nosotros. ¿Cuál es tu nombre?','Thank you for trusting us. What is your name?')}</p><small>${L('Si prefieres no decirlo, toca "Anónimo".','If you prefer not to say, tap "Anonymous".')}</small>`,chips:[O('anon')]}}
- if(espera==='oracion_nombre'&&(!cmd||cmd==='anon')){pet.nombre=cmd==='anon'?L('Anónimo','Anonymous'):texto;espera='oracion_priv';return {html:`<span class="step">${L('Paso 3 de 4','Step 3 of 4')}</span><p>${L('¿Quieres que tu petición sea <b>privada</b> (solo para el pastor) o que la iglesia ore contigo?','Would you like your request to be <b>private</b> (pastor only) or may the church pray with you?')}</p>`,chips:[O('priv_si'),O('priv_no')]}}
- if(espera==='oracion_priv'&&(!cmd||cmd==='priv_si'||cmd==='priv_no')){pet.priv=cmd?cmd==='priv_si':/priv|pastor|solo|only/.test(t);espera='oracion_contacto';return {html:`<span class="step">${L('Paso 4 de 4','Step 4 of 4')}</span><p>${L('¿Quieres que te contactemos? Escribe tu <b>teléfono o correo</b>.','Would you like us to contact you? Type your <b>phone number or email</b>.')}</p><small>${L('Es opcional. Si no, toca "No, gracias".','It is optional. If not, tap "No, thanks".')}</small>`,chips:[O('no_contacto')]}}
- if(espera==='oracion_contacto'&&(!cmd||cmd==='no_contacto')){pet.contacto=cmd==='no_contacto'||/^no\b|no gracias|no thanks/.test(t)?'':texto;return await finalizar()}
- // --- mensaje de contacto: texto → nombre → contacto → enviar
- if(espera==='msg_texto'&&!cmd){pet.texto=texto;espera='msg_nombre';return {html:`<span class="step">${L('Paso 2 de 3','Step 2 of 3')}</span><p>${L('¿Cuál es tu nombre?','What is your name?')}</p>`,chips:[O('anon')]}}
- if(espera==='msg_nombre'&&(!cmd||cmd==='anon')){pet.nombre=cmd==='anon'?L('Anónimo','Anonymous'):texto;espera='msg_contacto';return {html:`<span class="step">${L('Paso 3 de 3','Step 3 of 3')}</span><p>${L('¿Cómo te contactamos para responderte? Escribe tu <b>teléfono o correo</b>.','How can we contact you to reply? Type your <b>phone number or email</b>.')}</p><small>${L('Si no quieres dejarlo, toca "No, gracias".','If you would rather not, tap "No, thanks".')}</small>`,chips:[O('no_contacto')]}}
- if(espera==='msg_contacto'&&(!cmd||cmd==='no_contacto')){pet.contacto=cmd==='no_contacto'||/^no\b|no gracias|no thanks/.test(t)?'':texto;return await finalizar()}
+ if(!cmd&&CRISIS.test(t)){espera=null;return {html:crisisHTML(),chips:[O('oracion'),O('contacto')]}}
  // --- donaciones: ¿desde dónde?
  if(espera==='ofrenda_donde'&&!cmd){if(/exterior|extranjero|fuera|internacional|otro pais|iban|swift|abroad|overseas|international/.test(t))return ofrenda('exterior');if(/\buk\b|reino unido|local|aqui|inglaterra|sort|england|britain|here/.test(t))return ofrenda('uk')}
  // --- botones
@@ -578,7 +636,7 @@ async function responder(texto,cmd){
    CHAT
    ========================================================= */
 const log=$('log');
-function add(html,who){if(!/typing/.test(html))log.querySelectorAll('.opts:not(.old),.menu:not(.old)').forEach(o=>o.classList.add('old'));const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;if(!/typing/.test(html))d.insertAdjacentHTML('beforeend',`<span class="tm">${new Date().toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})}${who==='me'?' ✓✓':''}</span>`);log.appendChild(d);if(who==='bot'&&d.offsetHeight>log.clientHeight*.7)log.scrollTop=d.offsetTop-log.offsetTop-8;else log.scrollTop=log.scrollHeight;return d}
+function add(html,who){if(!/typing/.test(html))log.querySelectorAll('.opts:not(.old),.menu:not(.old)').forEach(o=>o.classList.add('old'));log.querySelectorAll('.fm:not(.old)').forEach(o=>{o.classList.add('old');o.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true)});const d=document.createElement('div');d.className='msg '+who;if(who==='me')d.textContent=html;else d.innerHTML=html;if(!/typing/.test(html))d.insertAdjacentHTML('beforeend',`<span class="tm">${new Date().toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})}${who==='me'?' ✓✓':''}</span>`);log.appendChild(d);if(who==='bot'&&d.offsetHeight>log.clientHeight*.7)log.scrollTop=d.offsetTop-log.offsetTop-8;else log.scrollTop=log.scrollHeight;return d}
 /* opciones como botones en columna dentro del mensaje */
 function opcionesHTML(list,r){
  const nav=[];if(pila.length>=1)nav.push(O('back'));if(!(r&&r.home))nav.push(O('menu'));
@@ -613,6 +671,10 @@ function ponerIdioma(l){
 }
 async function enviar(texto,cmd){
  texto=String(texto||'').trim();if(!texto)return;
+ const fa=log.querySelector('.fm:not(.old)');
+ if(fa&&!cmd&&/^form_/.test(espera||'')&&!CRISIS.test(norm(texto))&&!/^(atras|volver|volver atras|regresar|back|go back|menu|menu principal|main menu|inicio|cancelar|cancel)$/.test(norm(texto))){
+  fa.texto.value=fa.texto.value?fa.texto.value+'\n'+texto:texto;fa.texto.classList.remove('bad');fa.querySelector('.er').hidden=true;fa.querySelector('.hint').hidden=false;
+  $('q').value='';fa.scrollIntoView({behavior:'smooth',block:'center'});return}
  add(texto,'me');$('q').value='';
  if(cmd==='back'||(!cmd&&/^(atras|volver|volver atras|regresar|anterior|back|go back)$/.test(norm(texto)))){atras();return}
  if(cmd==='menu'||(!cmd&&/^(menu|menu principal|inicio|cancelar|salir|empezar de nuevo|main menu|start|cancel)$/.test(norm(texto)))){espera=null;pet={};mostrar(menu());return}
@@ -622,7 +684,10 @@ async function enviar(texto,cmd){
  ty.remove();mostrar(r);
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();enviar($('q').value)});
+log.addEventListener('submit',e=>{const f=e.target.closest('.fm');if(f){e.preventDefault();if(!f.classList.contains('old'))enviarFormulario(f)}});
+log.addEventListener('input',e=>{if(e.target.name==='texto'){e.target.classList.remove('bad');const er=e.target.form&&e.target.form.querySelector('.er');if(er)er.hidden=true}});
 log.addEventListener('click',async e=>{
+ const ps=e.target.closest('.cam [data-paso]');if(ps){if(!ps.disabled)irPaso(ps.closest('.cam'),+ps.dataset.paso);return}
  const b=e.target.closest('[data-copy]');
  if(b){let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(err){try{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
   b.textContent=ok?L('Copiado ✓','Copied ✓'):L('Mantén presionado','Press and hold');b.classList.toggle('done',ok);setTimeout(()=>{b.textContent=L('Copiar','Copy');b.classList.remove('done')},1800);return}
