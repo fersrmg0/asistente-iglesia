@@ -150,6 +150,60 @@ header{gap:8px!important;padding-left:12px!important;padding-right:12px!importan
 .ctip{display:block;text-align:center;color:var(--mute);font-size:12px;margin:2px 0 10px}
 .mtn .pt{cursor:pointer}
 .mtn{margin:6px 0 8px!important}
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(110% 70% at 25% 0%,#1d3370 0%,#0b1734 62%);display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+#intro[hidden]{display:none}
+.in0{max-width:360px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.in0 img{width:140px;height:140px;border-radius:50%;border:3px solid var(--gold)}
+.in0 h2{font-family:Fraunces,Georgia,serif;font-size:32px;margin:16px 0 6px}
+.in0 p{color:var(--mute);font-size:17px;margin:0 0 24px}
+.ib{width:100%;min-height:62px;border:0;border-radius:16px;background:var(--gold);color:#0b1734;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+.ib small{font-size:13px;background:#0b1734;color:var(--gold);border-radius:8px;padding:2px 7px}
+.ib2{margin-top:12px;width:100%;min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:17px;font-weight:700}
+.iv{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center}
+.itop{width:100%;display:flex;flex-direction:column;gap:10px}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--gold)}
+.bars i.done b{width:100%}.bars i.now b{animation:bar linear forwards}
+@keyframes bar{to{width:100%}}
+.ibt{display:flex;justify-content:space-between}
+.ibt button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-weight:700;font-size:16px;padding:0 16px}
+.phone{position:relative;margin:14px 0 10px;height:min(60vh,560px);aspect-ratio:.5;border-radius:34px;border:7px solid #05080f;background:#0a1530;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px #2c3d70;overflow:hidden;flex:none}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;font-size:11px}
+.ph-h{display:flex;align-items:center;gap:7px;padding:16px 10px 8px;border-bottom:1px solid var(--line);background:#0b1734}
+.ph-h img{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold)}.ph-h b{font-size:12px}
+.pc2{flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.pc2.slide{animation:sl .45s ease-out}
+@keyframes sl{from{transform:translateX(30%);opacity:0}}
+.mm{display:flex;flex-direction:column;background:#101f44;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mi{display:flex;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid var(--line);font-weight:700;font-size:11.5px;transition:background .2s}
+.mi:last-child{border-bottom:0}
+.mi i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(233,189,98,.15);font-size:11px;flex:none}
+.mi.tap{background:rgba(233,189,98,.35)}
+.pv0{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;animation:sl .5s}
+.pv0 img{width:96px;height:96px;border-radius:50%;border:2.5px solid var(--gold)}.pv0 b{font-size:14px}.pv0 small{color:var(--mute)}
+.pb{background:#101f44;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.pb>b{font-size:13px}
+.ln{display:flex;gap:6px;background:rgba(255,255,255,.04);border-radius:8px;padding:6px}.ln span{color:var(--gold);font-weight:700;min-width:44px}
+.fx{border:1.5px solid var(--gold);border-radius:9px;padding:8px;min-height:44px;background:#0b1734}.fx.sm{min-height:0;color:var(--mute)}
+.ty{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid var(--gold);width:0;animation:ty 1.4s steps(26) .2s forwards}
+@keyframes ty{to{width:100%}}
+.bt{background:var(--gold);color:#0b1734;border-radius:10px;text-align:center;font-weight:800;padding:9px;transition:transform .15s}
+.bt.press{transform:scale(.92)}
+.bt2{border:1px solid var(--line);border-radius:10px;text-align:center;font-weight:700;padding:8px}
+.ok{opacity:0;color:#7de3a1;font-weight:800;text-align:center;transition:opacity .3s}.ok.show{opacity:1}
+.pcm{display:flex;align-items:center;gap:8px}.pcm span{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#0b1734;font-weight:800;display:grid;place-items:center}.pcm small{display:block;color:var(--mute)}
+.fl{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 8px}.fl b{font-size:13px}.fl em{font-style:normal;border:1px solid var(--gold);border-radius:7px;padding:3px 7px;color:var(--gold);font-weight:700}
+.pb.mt{padding:4px}.pb.mt .mtn{margin:0!important}
+.soc2{display:flex;justify-content:center;gap:12px}.soc2 svg{width:30px;height:30px}
+.dedo{position:absolute;left:50%;top:60%;font-size:34px;opacity:0;transform:translate(-30%,10px);transition:left .8s ease,top .8s ease,opacity .3s;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.dedo.on{opacity:1;transform:translate(-30%,0)}
+.dedo.tap{transform:translate(-30%,4px) scale(.85)}
+.dedo.pulse{animation:pu 1s ease-in-out infinite}
+@keyframes pu{50%{transform:translate(-30%,6px) scale(.9)}}
+.cap{min-height:78px;text-align:center;font-size:20px;line-height:1.3;font-weight:600;max-width:380px}
+.cap b{color:var(--gold)}
+.cap.in{animation:ci .4s ease-out}
+@keyframes ci{from{opacity:0;transform:translateY(10px)}}
 </style>
 <div class="app">
 <header>
@@ -160,6 +214,7 @@ header{gap:8px!important;padding-left:12px!important;padding-right:12px!importan
 <button class="hb" id="home" aria-label="Menú principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span id="t-menu">Menú</span></button>
 </header>
 <div id="log" aria-live="polite"></div>
+<div id="intro" hidden></div>
 <input id="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <form id="f"><input id="q" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta"><button id="send" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b1734"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
 </div>
@@ -234,6 +289,7 @@ const ETQ={
  contacto:['Contactar a la iglesia','Contact the church'],
  donaciones:['Donaciones','Donations'],
  redes:['Redes sociales','Social media'],
+ tutorial:['Cómo usar el asistente','How to use the assistant'],
  pastor:['¿Quién es el pastor?','Who is the pastor?'],
  hablar_pastor:['Hablar con el pastor','Talk to the pastor'],
  junta:['Escribir a la junta','Write to the trustees'],
@@ -261,7 +317,8 @@ const MENU=[
  ['👥','lideres',['Con quién hablar','Who to talk to']],
  ['✉️','contacto',['Envíanos un mensaje','Send us a message']],
  ['💛','donaciones',['Ofrendas, diezmos y apoyo a la obra','Offerings, tithes and supporting the work']],
- ['📱','redes',['WhatsApp, Instagram, YouTube, Facebook','WhatsApp, Instagram, YouTube, Facebook']]
+ ['📱','redes',['WhatsApp, Instagram, YouTube, Facebook','WhatsApp, Instagram, YouTube, Facebook']],
+ ['🎬','tutorial',['Video de 30 segundos','30-second video']]
 ];
 const menuHTML=()=>`<div class="menu">${MENU.map(m=>`<button data-cmd="${m[1]}" data-say="${esc(O(m[1]).label)}"><i>${m[0]}</i><span>${esc(O(m[1]).label)}<small>${esc(m[2][lang==='en'?1:0])}</small></span></button>`).join('')}</div>`;
 const INI=()=>[O('eventos'),O('servicios'),O('oracion'),O('donaciones'),O('redes')];
@@ -691,14 +748,123 @@ log.addEventListener('click',async e=>{
  const b=e.target.closest('[data-copy]');
  if(b){let ok=false;try{await navigator.clipboard.writeText(b.dataset.copy);ok=true}catch(err){try{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
   b.textContent=ok?L('Copiado ✓','Copied ✓'):L('Mantén presionado','Press and hold');b.classList.toggle('done',ok);setTimeout(()=>{b.textContent=L('Copiar','Copy');b.classList.remove('done')},1800);return}
- const s=e.target.closest('[data-say]');if(s)enviar(s.dataset.say,s.dataset.cmd||'');
+ const s=e.target.closest('[data-say]');if(s&&s.dataset.cmd==='tutorial'){abrirIntro();return}if(s)enviar(s.dataset.say,s.dataset.cmd||'');
 });
 $('back').addEventListener('click',()=>enviar(O('back').label,'back'));
 $('home').addEventListener('click',()=>enviar(O('menu').label,'menu'));
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===lang)return;enviar(b.dataset.lang==='en'?'English':'Español',b.dataset.lang==='en'?'lang_en':'lang_es')}));
 log.insertAdjacentHTML('afterbegin','<div class="card0" id="card0"><img src="avatar.png?v=2" alt=""><b>Iglesia Jesucristo es el Camino</b><span></span><em>221 High St, Gateshead</em></div>');
+/* =========================================================
+   VIDEO DE BIENVENIDA (30 s) · voz del teléfono
+   ========================================================= */
+const ESCENAS=[
+ {t:4.5,es:'¡Bienvenido al asistente de la <b>Iglesia Jesucristo es el Camino</b>!',en:'Welcome to the <b>Jesus Christ is the Way</b> church assistant!',
+  vs:'¡Bienvenido al asistente de la Iglesia Jesucristo es el Camino!',ve:'Welcome to the Jesus Christ is the Way church assistant!',pan:'hola'},
+ {t:5,es:'Aquí puedes ver los <b>días de servicio</b> y los <b>eventos especiales</b>.',en:'Here you can see the <b>service days</b> and <b>special events</b>.',
+  vs:'Aquí puedes ver los días de servicio y los eventos especiales.',ve:'Here you can see the service days and special events.',toca:'servicios',pan:'servicios'},
+ {t:5,es:'<b>Pedir oración</b>: escribe tu petición en la casilla y toca Enviar.',en:'<b>Prayer request</b>: write your request in the box and tap Send.',
+  vs:'Pedir oración: escribe tu petición en la casilla y toca Enviar.',ve:'Prayer request: write your request in the box and tap Send.',toca:'oracion',pan:'oracion'},
+ {t:4.5,es:'<b>Hablar con el pastor</b> o enviar un mensaje a la iglesia.',en:'<b>Talk to the pastor</b> or send a message to the church.',
+  vs:'Hablar con el pastor, o enviar un mensaje a la iglesia.',ve:'Talk to the pastor, or send a message to the church.',toca:'lideres',pan:'pastor'},
+ {t:4.5,es:'Enviar tus <b>donaciones, ofrendas y diezmos</b> de forma fácil.',en:'Send your <b>donations, offerings and tithes</b> easily.',
+  vs:'Enviar tus donaciones, ofrendas y diezmos de forma fácil.',ve:'Send your donations, offerings and tithes easily.',toca:'donaciones',pan:'donaciones'},
+ {t:4.5,es:'<b>Conocer a Jesús</b> paso a paso, y seguirnos en nuestras <b>redes</b>.',en:'<b>Know Jesus</b> step by step, and follow us on <b>social media</b>.',
+  vs:'Conocer a Jesús paso a paso, y seguirnos en nuestras redes.',ve:'Know Jesus step by step, and follow us on social media.',toca:'conocer',pan:'conocer'},
+ {t:3.5,es:'Toca una opción del menú… <b>¡y comencemos!</b>',en:'Tap an option on the menu… <b>and let’s begin!</b>',
+  vs:'Toca una opción del menú, ¡y comencemos!',ve:'Tap an option on the menu, and let’s begin!',pan:'menu'}
+];
+const miniMenu=()=>`<div class="mm">${MENU.slice(0,9).map(m=>`<div class="mi" data-k="${m[1]}"><i>${m[0]}</i><span>${esc(O(m[1]).label)}</span></div>`).join('')}</div>`;
+function panel(k){
+ const top=`<div class="ph-h"><img src="avatar.png?v=2" alt=""><b>${L('Asistente Iglesia','Church Assistant')}</b></div>`;
+ const P={
+  hola:`<div class="pv0"><img src="avatar.png?v=2" alt=""><b>Iglesia Jesucristo es el Camino</b><small>${L('Asistente virtual','Virtual assistant')}</small></div>`,
+  servicios:`<div class="pb"><b>⛪ ${L('Servicios','Services')}</b>${IGLESIA.cultos.slice(0,3).map(c=>`<div class="ln"><span>${nomDia(c.dia)}</span>${esc(c[lang])} · ${h12(c.ini)}</div>`).join('')}</div><div class="pb"><b>🎉 ${L('Eventos especiales','Special events')}</b><div class="ln"><span>27</span>${L('Convivio navideño','Christmas social')}</div></div>`,
+  oracion:`<div class="pb"><b>🙏 ${L('Pedir oración','Prayer request')}</b><div class="fx"><span class="ty">${L('Por la salud de mi familia…','For my family’s health…')}</span></div><div class="fx sm">${L('Tu nombre (opcional)','Your name (optional)')}</div><div class="bt">${L('Enviar mi petición 🙏','Send my request 🙏')}</div><div class="ok">✅ ${L('¡Recibimos tu petición!','We received your request!')}</div></div>`,
+  pastor:`<div class="pb"><div class="pcm"><span>GR</span><div><b>Gregorio Rosales</b><small>${esc(IGLESIA.pastor[lang])}</small></div></div><div class="bt">${L('Hablar con el pastor','Talk to the pastor')}</div><div class="bt2">✉️ ${L('Contactar a la iglesia','Contact the church')}</div></div>`,
+  donaciones:`<div class="pb"><b>💛 ${L('Donaciones','Donations')}</b><div class="fl"><span>Sort code<br><b>30-54-66</b></span><em>${L('Copiar','Copy')}</em></div><div class="fl"><span>${L('Cuenta','Account')}<br><b>46979460</b></span><em>${L('Copiar','Copy')}</em></div></div>`,
+  conocer:`<div class="pb mt">${montana(3)}</div><div class="soc2">${['WhatsApp','Instagram','YouTube','Facebook'].map(n=>ICO[n]).join('')}</div>`,
+  menu:miniMenu()
+ };
+ return top+`<div class="pc2">${P[k]}</div>`;
+}
+let introOn=false,introIdx=0,introTimer=null,introMute=false,vozLista=[];
+function cargarVoces(){try{vozLista=speechSynthesis.getVoices()}catch(e){}}
+if('speechSynthesis' in window){cargarVoces();speechSynthesis.onvoiceschanged=cargarVoces}
+function hablar(txt){
+ return new Promise(res=>{
+  if(introMute||!('speechSynthesis' in window))return res();
+  try{
+   speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(txt);u.lang=lang==='en'?'en-GB':'es-ES';u.rate=lang==='en'?1:1.05;
+   const pre=lang==='en'?/^en/i:/^es/i;
+   const vs=vozLista.filter(v=>pre.test(v.lang));
+   const v=vs.find(v=>/google|natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>/es-(US|MX|419)|en-GB/i.test(v.lang))||vs[0];
+   if(v)u.voice=v;
+   let fin=false;const ok=()=>{if(!fin){fin=true;res()}};
+   u.onend=ok;u.onerror=ok;setTimeout(ok,9000);
+   speechSynthesis.speak(u);
+  }catch(e){res()}
+ });
+}
+function abrirIntro(){
+ const o=$('intro');o.hidden=false;introOn=false;
+ o.innerHTML=`<div class="in0"><img src="avatar.png?v=2" alt=""><h2>${L('¡Bienvenido!','Welcome!')}</h2><p>${L('Mira en 30 segundos todo lo que puedes hacer con el asistente de la iglesia.','See in 30 seconds everything you can do with the church assistant.')}</p>
+<button class="ib" id="i-ver">▶ ${L('Ver cómo funciona','See how it works')} <small>30 s</small></button>
+<button class="ib2" id="i-skip0">${L('Saltar e ir al chat','Skip and go to the chat')} →</button></div>`;
+ $('i-ver').onclick=verIntro;$('i-skip0').onclick=cerrarIntro;
+}
+function verIntro(){
+ const o=$('intro');introOn=true;introIdx=0;
+ o.innerHTML=`<div class="iv"><div class="itop"><div class="bars">${ESCENAS.map(()=>'<i><b></b></i>').join('')}</div>
+<div class="ibt"><button id="i-mute" aria-label="Sonido">${introMute?'🔇':'🔊'}</button><button id="i-skip">${L('Saltar','Skip')} ⏭</button></div></div>
+<div class="phone"><div class="scr" id="i-scr"></div><div class="dedo" id="i-dedo">👆</div></div>
+<div class="cap" id="i-cap"></div></div>`;
+ $('i-skip').onclick=cerrarIntro;
+ $('i-mute').onclick=()=>{introMute=!introMute;$('i-mute').textContent=introMute?'🔇':'🔊';if(introMute)try{speechSynthesis.cancel()}catch(e){}};
+ escena(0);
+}
+async function escena(i){
+ if(!introOn)return;
+ if(i>=ESCENAS.length){fin();return}
+ introIdx=i;const E=ESCENAS[i];
+ document.querySelectorAll('#intro .bars i').forEach((b,j)=>{b.className=j<i?'done':j===i?'now':'';if(j===i)b.firstChild.style.animationDuration=E.t+'s'});
+ const cap=$('i-cap');cap.classList.remove('in');void cap.offsetWidth;cap.innerHTML=E[lang];cap.classList.add('in');
+ const scr=$('i-scr'),dedo=$('i-dedo');dedo.className='dedo';
+ const voz=hablar(lang==='en'?E.ve:E.vs);
+ const tiempo=new Promise(r=>setTimeout(r,E.t*1000));
+ if(E.toca){
+  scr.innerHTML=panel('menu');
+  const it=scr.querySelector(`.mi[data-k="${E.toca}"]`);
+  await espera2(200);
+  if(!introOn||introIdx!==i)return;
+  const ph=scr.parentNode.getBoundingClientRect(),r=it.getBoundingClientRect();
+  dedo.style.left=(r.left-ph.left+r.width*.55)+'px';dedo.style.top=(r.top-ph.top+r.height*.05)+'px';dedo.className='dedo on';
+  await espera2(900);if(!introOn||introIdx!==i)return;
+  it.classList.add('tap');dedo.classList.add('tap');
+  await espera2(450);if(!introOn||introIdx!==i)return;
+  dedo.className='dedo';
+  scr.innerHTML=panel(E.pan);scr.firstElementChild.nextElementSibling.classList.add('slide');
+  if(E.pan==='oracion'){await espera2(1700);if(introOn&&introIdx===i){const b=scr.querySelector('.bt');b.classList.add('press');await espera2(400);if(introOn&&introIdx===i)scr.querySelector('.ok').classList.add('show')}}
+ }else{
+  scr.innerHTML=panel(E.pan);
+  if(E.pan==='menu'){await espera2(600);if(introOn&&introIdx===i){const ph=scr.parentNode.getBoundingClientRect(),r=scr.querySelector('.mm').getBoundingClientRect();dedo.style.left=(r.left-ph.left+r.width*.5)+'px';dedo.style.top=(r.top-ph.top+r.height*.45)+'px';dedo.className='dedo on pulse'}}
+ }
+ await Promise.all([tiempo,voz]);
+ if(introOn&&introIdx===i)escena(i+1);
+}
+const espera2=ms=>new Promise(r=>setTimeout(r,ms));
+function fin(){
+ introOn=false;const o=$('intro');
+ o.innerHTML=`<div class="in0"><img src="avatar.png?v=2" alt=""><h2>${L('¡Listo!','All set!')}</h2><p>${L('Ya sabes cómo usar el asistente. Dios te bendiga. 🙏','Now you know how to use the assistant. God bless you. 🙏')}</p>
+<button class="ib" id="i-go">${L('Ir al asistente','Go to the assistant')} →</button><button class="ib2" id="i-rep">↺ ${L('Ver otra vez','Watch again')}</button></div>`;
+ $('i-go').onclick=cerrarIntro;$('i-rep').onclick=verIntro;
+}
+function cerrarIntro(){introOn=false;try{speechSynthesis.cancel()}catch(e){}$('intro').hidden=true;$('intro').innerHTML='';try{localStorage.setItem('introVisto','1')}catch(e){}$('q').focus({preventScroll:true})}
+
 ponerIdioma(lang);
 mostrar(bienvenida());log.scrollTop=0;
+let visto=false;try{visto=localStorage.getItem('introVisto')==='1'}catch(e){}
+if(!visto)abrirIntro();
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }
 
